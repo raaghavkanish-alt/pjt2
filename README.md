@@ -92,6 +92,8 @@ research_paces_p0_rigorous/
 
 ## ⚡ Quick Start: Reproducing Results
 
+> **New to this repository?** Follow the step-by-step **[Setup & Reproduction Tutorial](SETUP_TUTORIAL.md)** for cloning, Python/RISC-V/Icarus Verilog installation, path adaptation, and OpenROAD 7nm gate-level power setup.
+
 To run the complete automated verification pipeline across all 5 experimental gates:
 
 ```bash
