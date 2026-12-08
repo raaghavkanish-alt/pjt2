@@ -1,0 +1,5 @@
+tag,shape,k_length,output_steps,precision,reuse_level,packing_invocations,oracle_pass,checksum,roi_cycles,total_cycles,roi_insn_fetches,roi_dmem_reads,roi_dmem_writes,roi_total_mem_tx,annotated_pins,sta_2402_warning,power_seq_mw,power_comb_mw,power_clk_mw,power_leak_mw,power_total_mw,energy_logic_uj,energy_sram_uj,energy_total_uj
+shape2_int8_r4_full,shape2,32,8,INT8,4,32,True,364,38281,488905,11042,2304,384,13730,57710,False,0.293,0.14,0.298,0.00148,0.731,0.279834,0.017163,0.296997
+shape2_int8_r8_full,shape2,32,8,INT8,8,16,True,364,35238,485868,10161,2176,256,12593,57710,False,0.293,0.14,0.298,0.00148,0.731,0.25759,0.015741,0.273331
+shape2_int4_r4_full,shape2,32,8,INT4,4,32,True,80,51756,494825,14499,2048,256,16803,57710,False,0.291,0.121,0.298,0.00149,0.71,0.367468,0.021004,0.388471
+shape2_int4_r8_full,shape2,32,8,INT4,8,16,True,80,34822,477891,9841,1536,192,11569,57710,False,0.292,0.127,0.298,0.00149,0.716,0.249326,0.014461,0.263787

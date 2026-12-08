@@ -1,0 +1,50 @@
+[
+  {
+    "config": "mixed1",
+    "description": "Mixed-1 (8/4/4/8) SRAM-Resident",
+    "placement": "SRAM-Resident",
+    "sram_bytes": 13544,
+    "infer_cycles": 2442820,
+    "logic_energy_uj": 15.878329999999998,
+    "sram_energy_uj": 0.16993375,
+    "flash_energy_uj": 0.1008,
+    "total_energy_uj": 16.14906375,
+    "diff_vs_int8_flash_pct": -30.31696948233822
+  },
+  {
+    "config": "int4",
+    "description": "Uniform INT4 (4/4/4/4) SRAM-Resident",
+    "placement": "SRAM-Resident",
+    "sram_bytes": 12904,
+    "infer_cycles": 2379809,
+    "logic_energy_uj": 15.4687585,
+    "sram_energy_uj": 0.16594249999999997,
+    "flash_energy_uj": 0.1008,
+    "total_energy_uj": 15.735501000000001,
+    "diff_vs_int8_flash_pct": -32.10148815012898
+  },
+  {
+    "config": "int2",
+    "description": "Uniform INT2 (2/2/2/2) SRAM-Resident",
+    "placement": "SRAM-Resident",
+    "sram_bytes": 9000,
+    "infer_cycles": 1676573,
+    "logic_energy_uj": 10.897724499999999,
+    "sram_energy_uj": 0.07343625,
+    "flash_energy_uj": 0.1008,
+    "total_energy_uj": 11.071960749999999,
+    "diff_vs_int8_flash_pct": -52.22461247435454
+  },
+  {
+    "config": "int8_flash",
+    "description": "Uniform INT8 (8/8/8/8) Flash-Resident Baseline",
+    "placement": "Flash-Resident Weights",
+    "sram_bytes": 4864,
+    "infer_cycles": 3301203,
+    "logic_energy_uj": 21.457819499999996,
+    "sram_energy_uj": 0.07961125,
+    "flash_energy_uj": 1.6376,
+    "total_energy_uj": 23.175030749999998,
+    "diff_vs_int8_flash_pct": 0.0
+  }
+]

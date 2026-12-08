@@ -1,0 +1,20 @@
+Loading firmware: /mnt/d/vlsipak/research_paces_p0_rigorous/p02_crossover_audit/build_fw/fw_conv1_reuse_int8_full.hex
+WARNING: /mnt/d/vlsipak/research_paces_p0_rigorous/p03_gate_level_power/tb_p03_gate_pipeline.v:360: $readmemh(/mnt/d/vlsipak/research_paces_p0_rigorous/p02_crossover_audit/build_fw/fw_conv1_reuse_int8_full.hex): Not enough words in the file for the requested range [0:32767].
+[PROGRESS] Cycle: 0 (ROI: 0, Active: 0)
+ROI_START at cycle 16109
+VCD info: dumpfile /home/kanish/vcd_gate_tmp/gate_conv1_reuse_int8_full.vcd opened for output.
+[PROGRESS] Cycle: 25000 (ROI: 8890, Active: 1)
+ROI_END at cycle 45100 (ROI cycles: 28990)
+CHECKSUM = -192
+
+=== P0.3 GATE-LEVEL SIMULATION REPORT ===
+Total simulation cycles: 45111
+ROI Marked Cycles:       28991
+ROI Instruction Fetches: 8040
+ROI Data Reads/Writes:   1536 / 128
+ROI RF Reads/Writes:     12777 / 7123
+ROI Custom 2/4/8 Dot:    0 / 0 / 1024
+ROI Stack Loads/Stores:  256 / 64
+ORACLE VERIFICATION: PASS (Checksum matched independent integer reference: -192)
+Wrote event metrics to /mnt/d/vlsipak/research_paces_p0_rigorous/p03_gate_level_power/events_conv1_reuse_int8_full.csv
+/mnt/d/vlsipak/research_paces_p0_rigorous/p03_gate_level_power/tb_p03_gate_pipeline.v:300: $finish called at 451145000 (1ps)

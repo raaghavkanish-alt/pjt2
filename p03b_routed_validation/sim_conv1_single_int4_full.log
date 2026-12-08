@@ -1,0 +1,31 @@
+Loading firmware: /mnt/d/vlsipak/research_paces_p0_rigorous/p02_crossover_audit/build_fw/fw_conv1_single_int4_full.hex
+WARNING: /mnt/d/vlsipak/research_paces_p0_rigorous/p03b_routed_validation/tb_p03b_gate_pipeline.v:379: $readmemh(/mnt/d/vlsipak/research_paces_p0_rigorous/p02_crossover_audit/build_fw/fw_conv1_single_int4_full.hex): Not enough words in the file for the requested range [0:32767].
+[PROGRESS] Cycle: 0 (ROI: 0, Active: 0)
+[PROGRESS] Cycle: 25000 (ROI: 0, Active: 0)
+[PROGRESS] Cycle: 50000 (ROI: 0, Active: 0)
+[MARKER] ROI_START: cycle=60692, time=606945000
+VCD info: dumpfile /home/kanish/vcd_p03b/gate_conv1_single_int4_full.vcd opened for output.
+[PROGRESS] Cycle: 75000 (ROI: 14307, Active: 1)
+[PROGRESS] Cycle: 100000 (ROI: 39307, Active: 1)
+[PROGRESS] Cycle: 125000 (ROI: 64307, Active: 1)
+[PROGRESS] Cycle: 150000 (ROI: 89307, Active: 1)
+[PROGRESS] Cycle: 175000 (ROI: 114307, Active: 1)
+[MARKER] ROI_END: cycle=192297, time=1922995000 (ROI cycles: 131604)
+[CHECKSUM] actual=-10838, expected=-10838
+ORACLE VERIFICATION: PASS (Checksum matched independent integer reference: -10838)
+
+=== P0.3b GATE-LEVEL SIMULATION REPORT ===
+Total simulation cycles: 192305
+ROI Start / End Cycle:   60692 / 192297
+ROI Start / End Time:    606945.0 ns / 1922995.0 ns
+ROI Marked Cycles:       131605
+ROI Instruction Fetches: 35888
+ROI Data Reads/Writes:   4240 / 65
+ROI Total Memory Tx:     40193
+ROI RF Reads/Writes:     50275 / 31470
+ROI Custom 2/4/8 Dot:    0 / 512 / 0
+ROI Stack Loads/Stores:  16 / 1
+ROI Checksum:            -10838
+Oracle Return Code:      0xc0dec0de
+Wrote event metrics to /mnt/d/vlsipak/research_paces_p0_rigorous/p03b_routed_validation/events_conv1_single_int4_full.csv
+/mnt/d/vlsipak/research_paces_p0_rigorous/p03b_routed_validation/tb_p03b_gate_pipeline.v:328: $finish called at 1923085000 (1ps)

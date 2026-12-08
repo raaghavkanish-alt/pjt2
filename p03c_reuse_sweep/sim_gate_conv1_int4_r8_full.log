@@ -1,0 +1,39 @@
+Loading firmware: build_fw/fw_conv1_int4_r8_full.hex
+WARNING: tb_p03c_gate_pipeline.v:356: $readmemh(build_fw/fw_conv1_int4_r8_full.hex): Not enough words in the file for the requested range [0:32767].
+[PROGRESS] Cycle: 0 (ROI: 0, Active: 0)
+[MARKER] ROI_START: cycle=13295, time=132975000
+VCD info: dumpfile /home/kanish/vcd_p03c/gate_conv1_int4_r8_full.vcd opened for output.
+[PROGRESS] Cycle: 25000 (ROI: 11704, Active: 1)
+[MARKER] ROI_END: cycle=47914, time=479165000 (ROI cycles: 34618)
+[CHECKSUM] actual=-6992
+[PROGRESS] Cycle: 50000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 75000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 100000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 125000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 150000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 175000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 200000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 225000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 250000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 275000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 300000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 325000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 350000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 375000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 400000 (ROI: 34619, Active: 0)
+[PROGRESS] Cycle: 425000 (ROI: 34619, Active: 0)
+ORACLE VERIFICATION: PASS (All 64 outputs matched independent integer oracle: 0xC0DEC0DE)
+
+=== P0.3c GATE-LEVEL EXECUTION REPORT ===
+Total simulation cycles: 441542
+ROI Cycles:              34619
+Reuse Level:             8
+Packing Invocations:     8
+ROI Instruction Fetches: 9824
+ROI Total Memory Tx:     11488
+ROI Custom INT4 / INT8:  512 / 0
+ROI Stack Loads/Stores:  512 / 64
+Checksum:                -6992
+Oracle Status:           0xc0dec0de
+Wrote event metrics to events_gate_conv1_int4_r8_full.csv
+tb_p03c_gate_pipeline.v:317: $finish called at 4415455000 (1ps)

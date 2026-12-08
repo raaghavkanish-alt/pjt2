@@ -1,0 +1,28 @@
+Loading firmware: /mnt/d/vlsipak/research_paces_p0_rigorous/p03c_reuse_sweep/build_fw/fw_conv1_int4_r1_win3_full.hex
+WARNING: tb_p03c_gate_pipeline.v:366: $readmemh(/mnt/d/vlsipak/research_paces_p0_rigorous/p03c_reuse_sweep/build_fw/fw_conv1_int4_r1_win3_full.hex): Not enough words in the file for the requested range [0:32767].
+[PROGRESS] Cycle: 0 (ROI: 0, Active: 0)
+[MARKER] ROI_START: cycle=13286, time=132885000
+VCD info: dumpfile /home/kanish/vcd_p03c/gate_conv1_int4_r1_win3_full.vcd opened for output.
+[PROGRESS] Cycle: 25000 (ROI: 11713, Active: 1)
+[PROGRESS] Cycle: 50000 (ROI: 36713, Active: 1)
+[PROGRESS] Cycle: 75000 (ROI: 61713, Active: 1)
+[PROGRESS] Cycle: 100000 (ROI: 86713, Active: 1)
+[PROGRESS] Cycle: 125000 (ROI: 111713, Active: 1)
+[PROGRESS] Cycle: 150000 (ROI: 136713, Active: 1)
+[MARKER] ROI_END: cycle=165346, time=1653485000 (ROI cycles: 152059)
+[CHECKSUM] actual=-5319, expected=-5319
+ORACLE VERIFICATION: PASS (Checksum matched independent integer oracle: -5319)
+
+=== P0.3c GATE-LEVEL EXECUTION REPORT ===
+Total simulation cycles: 165362
+ROI Cycles:              152060
+Reuse Level:             1
+Packing Invocations:     64
+ROI Instruction Fetches: 42083
+ROI Total Memory Tx:     47779
+ROI Custom INT4 / INT8:  512 / 0
+ROI Stack Loads/Stores:  512 / 512
+Checksum:                -5319
+Oracle Status:           0xc0dec0de
+Wrote event metrics to /mnt/d/vlsipak/research_paces_p0_rigorous/p03c_reuse_sweep/events_gate_conv1_int4_r1_win3_full.csv
+tb_p03c_gate_pipeline.v:315: $finish called at 1653655000 (1ps)

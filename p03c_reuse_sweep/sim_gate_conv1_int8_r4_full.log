@@ -1,0 +1,40 @@
+Loading firmware: /mnt/d/vlsipak/research_paces_p0_rigorous/p03c_reuse_sweep/build_fw/fw_conv1_int8_r4_full.hex
+WARNING: tb_p03c_gate_pipeline.v:355: $readmemh(/mnt/d/vlsipak/research_paces_p0_rigorous/p03c_reuse_sweep/build_fw/fw_conv1_int8_r4_full.hex): Not enough words in the file for the requested range [0:32767].
+[PROGRESS] Cycle: 0 (ROI: 0, Active: 0)
+[MARKER] ROI_START: cycle=16108, time=161105000
+VCD info: dumpfile /home/kanish/vcd_p03c/gate_conv1_int8_r4_full.vcd opened for output.
+[PROGRESS] Cycle: 25000 (ROI: 8891, Active: 1)
+[PROGRESS] Cycle: 50000 (ROI: 33891, Active: 1)
+[MARKER] ROI_END: cycle=56072, time=560745000 (ROI cycles: 39963)
+[CHECKSUM] actual=-192
+[PROGRESS] Cycle: 75000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 100000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 125000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 150000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 175000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 200000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 225000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 250000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 275000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 300000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 325000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 350000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 375000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 400000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 425000 (ROI: 39964, Active: 0)
+[PROGRESS] Cycle: 450000 (ROI: 39964, Active: 0)
+ORACLE VERIFICATION: PASS (All 64 outputs matched independent integer oracle: 0xC0DEC0DE)
+
+=== P0.3c GATE-LEVEL EXECUTION REPORT ===
+Total simulation cycles: 455080
+ROI Cycles:              39964
+Reuse Level:             4
+Packing Invocations:     16
+ROI Instruction Fetches: 11651
+ROI Total Memory Tx:     14275
+ROI Custom INT4 / INT8:  0 / 1024
+ROI Stack Loads/Stores:  1024 / 256
+Checksum:                -192
+Oracle Status:           0xc0dec0de
+Wrote event metrics to /mnt/d/vlsipak/research_paces_p0_rigorous/p03c_reuse_sweep/events_gate_conv1_int8_r4_full.csv
+tb_p03c_gate_pipeline.v:316: $finish called at 4550835000 (1ps)

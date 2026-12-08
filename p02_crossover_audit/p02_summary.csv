@@ -1,0 +1,13 @@
+tag,kernel,precision,pressure,oracle_pass,roi_cycles,roi_insn_fetches,roi_dmem_reads,roi_dmem_writes,roi_rf_reads,roi_rf_writes,roi_custom_int8,roi_custom_int4,roi_custom_int2,roi_stack_loads,roi_stack_stores,checksum
+conv1_single_int8_full,single,INT8,FULL,True,126730,34605,4352,64,50639,29932,1024,0,0,0,0,76
+conv1_single_int8_p4,single,INT8,P4,True,133364,35947,5282,438,51332,31139,1024,0,0,930,374,76
+conv1_single_int4_full,single,INT4,FULL,True,131605,35888,4240,65,50275,31470,0,512,0,16,1,-10838
+conv1_single_int4_p4,single,INT4,P4,True,135586,36679,4643,466,51452,31860,0,512,0,419,402,-10838
+conv1_single_int2_full,single,INT2,FULL,True,130843,34482,4176,65,48420,30192,0,0,256,16,1,-477
+conv1_single_int2_p4,single,INT2,P4,True,133525,35012,4449,338,49223,30449,0,0,256,289,274,-477
+conv1_reuse_int8_full,reuse,INT8,FULL,True,28991,8040,1536,128,12777,7123,1024,0,0,256,64,-192
+conv1_reuse_int8_p4,reuse,INT8,P4,True,30344,8427,1584,176,12958,7462,1024,0,0,304,112,-192
+conv1_reuse_int4_full,reuse,INT4,FULL,True,19327,5352,896,96,8297,4595,0,512,0,128,32,-6992
+conv1_reuse_int4_p4,reuse,INT4,P4,True,19933,5490,944,144,8358,4685,0,512,0,176,80,-6992
+conv1_reuse_int2_full,reuse,INT2,FULL,True,14381,3906,576,80,5956,3228,0,0,256,64,16,474
+conv1_reuse_int2_p4,reuse,INT2,P4,True,15416,4139,684,140,6217,3401,0,0,256,172,76,474

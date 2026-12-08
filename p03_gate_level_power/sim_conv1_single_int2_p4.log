@@ -1,0 +1,3 @@
+Loading firmware: /mnt/d/vlsipak/research_paces_p0_rigorous/p02_crossover_audit/build_fw/fw_conv1_single_int2_p4.hex
+WARNING: /mnt/d/vlsipak/research_paces_p0_rigorous/p03_gate_level_power/tb_p03_gate_pipeline.v:360: $readmemh(/mnt/d/vlsipak/research_paces_p0_rigorous/p02_crossover_audit/build_fw/fw_conv1_single_int2_p4.hex): Not enough words in the file for the requested range [0:32767].
+[PROGRESS] Cycle: 0 (ROI: 0, Active: 0)

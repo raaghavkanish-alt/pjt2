@@ -1,0 +1,403 @@
+{
+  "dataset_name": "CWRU 12 kHz Drive-End Accelerometer",
+  "zero_leakage_standardization": {
+    "mean": 0.008806304074823856,
+    "std": 0.2579880654811859
+  },
+  "splits": {
+    "train": {
+      "shape": [
+        3471,
+        1,
+        1024
+      ],
+      "class_distribution": [
+        1984,
+        497,
+        494,
+        496
+      ]
+    },
+    "calibration": {
+      "shape": [
+        241,
+        1,
+        1024
+      ],
+      "class_distribution": [
+        141,
+        34,
+        33,
+        33
+      ]
+    },
+    "test_in_distribution": {
+      "shape": [
+        490,
+        1,
+        1024
+      ],
+      "class_distribution": [
+        282,
+        70,
+        69,
+        69
+      ]
+    },
+    "test_out_of_distribution": {
+      "shape": [
+        594,
+        1,
+        1024
+      ],
+      "class_distribution": [
+        238,
+        118,
+        119,
+        119
+      ]
+    }
+  },
+  "recordings": [
+    {
+      "file_id": 97,
+      "class_id": 0,
+      "class_name": "Normal",
+      "load_hp": 0,
+      "rpm": 1797,
+      "exact_key": "X097_DE_time",
+      "file_sha256": "16bf48babcf1c7ac224bc1a81cd9eafdb27e42d5cf559761907e067e8eeadf3c",
+      "signal_sha256": "587950a5bf5ce1f5ced8f29262d476a5cc734362d1170404d6b055f4a4f7daab",
+      "total_samples": 243938,
+      "splits": {
+        "total_samples": 243938,
+        "train_samples": 170756,
+        "cal_samples": 24394,
+        "eval_samples": 48788,
+        "train_windows": 332,
+        "cal_windows": 23,
+        "eval_windows": 47,
+        "ood_windows": 238
+      },
+      "domain": "out_of_distribution_eval"
+    },
+    {
+      "file_id": 98,
+      "class_id": 0,
+      "class_name": "Normal",
+      "load_hp": 1,
+      "rpm": 1772,
+      "exact_key": "X098_DE_time",
+      "file_sha256": "37e6612c05e65c415dcfa2ab27a3fda648a5863160fa898b884a14743044e045",
+      "signal_sha256": "73390184c8d1527b71a7a4cb74672413f89797abe763d4e618ce691ee19fc605",
+      "total_samples": 483903,
+      "splits": {
+        "total_samples": 483903,
+        "train_samples": 338732,
+        "cal_samples": 48390,
+        "eval_samples": 96781,
+        "train_windows": 660,
+        "cal_windows": 47,
+        "eval_windows": 94
+      },
+      "domain": "in_distribution"
+    },
+    {
+      "file_id": 99,
+      "class_id": 0,
+      "class_name": "Normal",
+      "load_hp": 2,
+      "rpm": 1750,
+      "exact_key": "X099_DE_time",
+      "file_sha256": "4b97e6b5361f45efb6951dc3b1aebcdb3b89cb69d0f96d6f5c297dd9f45eee75",
+      "signal_sha256": "2a9c9ad70bc45fd44beb458b39ee0f82b6625ca0e8bf551d8670c11ea6274f43",
+      "total_samples": 485063,
+      "splits": {
+        "total_samples": 485063,
+        "train_samples": 339544,
+        "cal_samples": 48506,
+        "eval_samples": 97013,
+        "train_windows": 662,
+        "cal_windows": 47,
+        "eval_windows": 94
+      },
+      "domain": "in_distribution"
+    },
+    {
+      "file_id": 100,
+      "class_id": 0,
+      "class_name": "Normal",
+      "load_hp": 3,
+      "rpm": 1730,
+      "exact_key": "X100_DE_time",
+      "file_sha256": "88a5990cb541320e91505a1d72139e1993500ffe6e292a451011667f4138ca78",
+      "signal_sha256": "d400b01e37fd504532badfb81788a759b57d93319a48e865e1b745b25de06a50",
+      "total_samples": 485643,
+      "splits": {
+        "total_samples": 485643,
+        "train_samples": 339950,
+        "cal_samples": 48564,
+        "eval_samples": 97129,
+        "train_windows": 662,
+        "cal_windows": 47,
+        "eval_windows": 94
+      },
+      "domain": "in_distribution"
+    },
+    {
+      "file_id": 105,
+      "class_id": 1,
+      "class_name": "InnerRace",
+      "load_hp": 0,
+      "rpm": 1797,
+      "exact_key": "X105_DE_time",
+      "file_sha256": "f80b0ea04fd06b372a0eaec7c056543ea37e4bb4727a5b173d2a5bacd2aa9cab",
+      "signal_sha256": "aaae58575c1fe967eb3ed3f71f61fd2f01e2169622b4b24e7e4b6ac4ee61ee17",
+      "total_samples": 121265,
+      "splits": {
+        "total_samples": 121265,
+        "train_samples": 84885,
+        "cal_samples": 12126,
+        "eval_samples": 24254,
+        "train_windows": 164,
+        "cal_windows": 11,
+        "eval_windows": 23,
+        "ood_windows": 118
+      },
+      "domain": "out_of_distribution_eval"
+    },
+    {
+      "file_id": 106,
+      "class_id": 1,
+      "class_name": "InnerRace",
+      "load_hp": 1,
+      "rpm": 1772,
+      "exact_key": "X106_DE_time",
+      "file_sha256": "e5cec7cdd138e6cd1deb9ed8634e5aaa9bc1bd7094ddc075bff606580eb6e883",
+      "signal_sha256": "f8837828e2bb3cf1902e76ed1414c81c291ddd3974086cfa8255947a51be1ea6",
+      "total_samples": 121991,
+      "splits": {
+        "total_samples": 121991,
+        "train_samples": 85393,
+        "cal_samples": 12199,
+        "eval_samples": 24399,
+        "train_windows": 165,
+        "cal_windows": 11,
+        "eval_windows": 23
+      },
+      "domain": "in_distribution"
+    },
+    {
+      "file_id": 107,
+      "class_id": 1,
+      "class_name": "InnerRace",
+      "load_hp": 2,
+      "rpm": 1750,
+      "exact_key": "X107_DE_time",
+      "file_sha256": "111ba8996a115684661a13c913bd74d8029a59294492f88aec7b03e175fdd388",
+      "signal_sha256": "67a531f47d7d3b0b325db91446f0d95e4dbd661450a1e4de5ddc3f0b5aab6b14",
+      "total_samples": 122136,
+      "splits": {
+        "total_samples": 122136,
+        "train_samples": 85495,
+        "cal_samples": 12213,
+        "eval_samples": 24428,
+        "train_windows": 165,
+        "cal_windows": 11,
+        "eval_windows": 23
+      },
+      "domain": "in_distribution"
+    },
+    {
+      "file_id": 108,
+      "class_id": 1,
+      "class_name": "InnerRace",
+      "load_hp": 3,
+      "rpm": 1730,
+      "exact_key": "X108_DE_time",
+      "file_sha256": "d415f0e65128bfa0b118c2051c988fb0dc6ce3e4c8aa45fdc5ad1d0967462e7d",
+      "signal_sha256": "21fb31c00f2ee0048ab5e826b7f1db84b149c074dec9b59c521fadb1983086de",
+      "total_samples": 122917,
+      "splits": {
+        "total_samples": 122917,
+        "train_samples": 86041,
+        "cal_samples": 12292,
+        "eval_samples": 24584,
+        "train_windows": 167,
+        "cal_windows": 12,
+        "eval_windows": 24
+      },
+      "domain": "in_distribution"
+    },
+    {
+      "file_id": 118,
+      "class_id": 2,
+      "class_name": "Ball",
+      "load_hp": 0,
+      "rpm": 1797,
+      "exact_key": "X118_DE_time",
+      "file_sha256": "b00628f8dd8d1d930af77fa465d1e5cdb385fe259489053f91f3680bda7f640e",
+      "signal_sha256": "ce1a56599c61c4c2657dd8713436666fd9cab1b23ae60c4b93ce86101e89a559",
+      "total_samples": 122571,
+      "splits": {
+        "total_samples": 122571,
+        "train_samples": 85799,
+        "cal_samples": 12257,
+        "eval_samples": 24515,
+        "train_windows": 166,
+        "cal_windows": 11,
+        "eval_windows": 23,
+        "ood_windows": 119
+      },
+      "domain": "out_of_distribution_eval"
+    },
+    {
+      "file_id": 119,
+      "class_id": 2,
+      "class_name": "Ball",
+      "load_hp": 1,
+      "rpm": 1772,
+      "exact_key": "X119_DE_time",
+      "file_sha256": "bc72d9df7668219e004a0f711232b23ec0aed393eb9bd8f9f5483426f6b51330",
+      "signal_sha256": "51bbbe024a1b6b78c8b6f2c38724f4b156c0ceaf79983334a8ddca784ac29f71",
+      "total_samples": 121410,
+      "splits": {
+        "total_samples": 121410,
+        "train_samples": 84987,
+        "cal_samples": 12140,
+        "eval_samples": 24283,
+        "train_windows": 164,
+        "cal_windows": 11,
+        "eval_windows": 23
+      },
+      "domain": "in_distribution"
+    },
+    {
+      "file_id": 120,
+      "class_id": 2,
+      "class_name": "Ball",
+      "load_hp": 2,
+      "rpm": 1750,
+      "exact_key": "X120_DE_time",
+      "file_sha256": "e0b7a584c49af52335ff0904a97d4afcf02d045625c582de63a7c85ce10b489c",
+      "signal_sha256": "2e8dd37068a7ccde8d1448b1a7eaf87e852337106e74ec7ae0f5be0b33847b05",
+      "total_samples": 121556,
+      "splits": {
+        "total_samples": 121556,
+        "train_samples": 85089,
+        "cal_samples": 12155,
+        "eval_samples": 24312,
+        "train_windows": 165,
+        "cal_windows": 11,
+        "eval_windows": 23
+      },
+      "domain": "in_distribution"
+    },
+    {
+      "file_id": 121,
+      "class_id": 2,
+      "class_name": "Ball",
+      "load_hp": 3,
+      "rpm": 1730,
+      "exact_key": "X121_DE_time",
+      "file_sha256": "52f686e984ba8e9b04a047a57416271cdb322cee57ee105dce58926a24b966cb",
+      "signal_sha256": "0c1c4c565286b397e7d9ed86d6850a4a8225b2f2fc8f5ad405c2fb8ae0502ac3",
+      "total_samples": 121556,
+      "splits": {
+        "total_samples": 121556,
+        "train_samples": 85089,
+        "cal_samples": 12155,
+        "eval_samples": 24312,
+        "train_windows": 165,
+        "cal_windows": 11,
+        "eval_windows": 23
+      },
+      "domain": "in_distribution"
+    },
+    {
+      "file_id": 130,
+      "class_id": 3,
+      "class_name": "OuterRace",
+      "load_hp": 0,
+      "rpm": 1797,
+      "exact_key": "X130_DE_time",
+      "file_sha256": "35a095307d0971477049b343a1b5981dde465a58fb7f233ad89b035068c1717d",
+      "signal_sha256": "419c450115f5686e752b83e5eeab1afcd21914c8b59978f22a0250de4425de03",
+      "total_samples": 121991,
+      "splits": {
+        "total_samples": 121991,
+        "train_samples": 85393,
+        "cal_samples": 12199,
+        "eval_samples": 24399,
+        "train_windows": 165,
+        "cal_windows": 11,
+        "eval_windows": 23,
+        "ood_windows": 119
+      },
+      "domain": "out_of_distribution_eval"
+    },
+    {
+      "file_id": 131,
+      "class_id": 3,
+      "class_name": "OuterRace",
+      "load_hp": 1,
+      "rpm": 1772,
+      "exact_key": "X131_DE_time",
+      "file_sha256": "7883f7b83beadc54b2f301767f9145ce07055707182fb0278fdf0a6bb53ce3cb",
+      "signal_sha256": "d1189671d040f58affb7fbd3e8f6c76fa2fd4d78ca2a67bccd576ece4154b218",
+      "total_samples": 122426,
+      "splits": {
+        "total_samples": 122426,
+        "train_samples": 85698,
+        "cal_samples": 12242,
+        "eval_samples": 24486,
+        "train_windows": 166,
+        "cal_windows": 11,
+        "eval_windows": 23
+      },
+      "domain": "in_distribution"
+    },
+    {
+      "file_id": 132,
+      "class_id": 3,
+      "class_name": "OuterRace",
+      "load_hp": 2,
+      "rpm": 1750,
+      "exact_key": "X132_DE_time",
+      "file_sha256": "17a69ed5d2270b42532e678e35bbe2fa04a2cc413cf2bf9e88c7692de8662d18",
+      "signal_sha256": "818516899e7ccbd356a1a89096ff6692755c8f4a7042334c476f32b6a84e8c43",
+      "total_samples": 121410,
+      "splits": {
+        "total_samples": 121410,
+        "train_samples": 84987,
+        "cal_samples": 12140,
+        "eval_samples": 24283,
+        "train_windows": 164,
+        "cal_windows": 11,
+        "eval_windows": 23
+      },
+      "domain": "in_distribution"
+    },
+    {
+      "file_id": 133,
+      "class_id": 3,
+      "class_name": "OuterRace",
+      "load_hp": 3,
+      "rpm": 1730,
+      "exact_key": "X133_DE_time",
+      "file_sha256": "53f076cb0d905cf46bffaee7736abce8224ffed777deed03c0c863d762a90c71",
+      "signal_sha256": "2664896a3dd1a1ae4a8891e4881560ff141798da93a501b5de6891794b1ff575",
+      "total_samples": 122571,
+      "splits": {
+        "total_samples": 122571,
+        "train_samples": 85799,
+        "cal_samples": 12257,
+        "eval_samples": 24515,
+        "train_windows": 166,
+        "cal_windows": 11,
+        "eval_windows": 23
+      },
+      "domain": "in_distribution"
+    }
+  ]
+}

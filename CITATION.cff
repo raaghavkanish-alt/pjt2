@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or experimental artifacts, please cite it as below."
+title: "When Sub-Byte Quantization Wastes Energy: Hardware-Aware Precision Selection and the Physical Memory Boundary in Edge Vibration Diagnosis on RISC-V"
+authors:
+  - name: "PACES Research Group"
+version: 1.0.0
+date-released: 2026-11-08
+url: "https://github.com/paces-research/paces-riscv-mixed-precision"
+keywords:
+  - "RISC-V"
+  - "Mixed-Precision Quantization"
+  - "Edge AI"
+  - "Bearing Fault Diagnosis"
+  - "ASAP7 7nm FinFET"
+  - "Memory Hierarchy"
+  - "Decision Theory"
+preferred-citation:
+  type: article
+  authors:
+    - name: "PACES Research Group"
+  title: "When Sub-Byte Quantization Wastes Energy: Hardware-Aware Precision Selection and the Physical Memory Boundary in Edge Vibration Diagnosis on RISC-V"
+  journal: "IEEE Embedded Systems Letters"
+  year: 2026
+  status: "under review"

@@ -1,0 +1,53 @@
+Loading firmware into 128 KiB memory from build_fw/fw_infer_int8_flash.hex
+WARNING: tb_p04_inference.v:379: $readmemh(build_fw/fw_infer_int8_flash.hex): Not enough words in the file for the requested range [0:32767].
+[PROGRESS] Cycle: 0 (Active=0, SRAM R=0, W=0, Flash R=0)
+[TB] INFER_START at cycle 5035
+[PROGRESS] Cycle: 200000 (Active=1, SRAM R=1625, W=847, Flash R=7979)
+[PROGRESS] Cycle: 400000 (Active=1, SRAM R=3301, W=1691, Flash R=16202)
+[PROGRESS] Cycle: 600000 (Active=1, SRAM R=4969, W=2541, Flash R=24437)
+[PROGRESS] Cycle: 800000 (Active=1, SRAM R=6633, W=3395, Flash R=32652)
+[TB] CONV1_END (+994902 cycles)
+[PROGRESS] Cycle: 1000000 (Active=1, SRAM R=8320, W=4236, Flash R=40832)
+[PROGRESS] Cycle: 1200000 (Active=1, SRAM R=11421, W=5640, Flash R=48615)
+[PROGRESS] Cycle: 1400000 (Active=1, SRAM R=14646, W=7044, Flash R=56378)
+[PROGRESS] Cycle: 1600000 (Active=1, SRAM R=17867, W=8450, Flash R=64128)
+[PROGRESS] Cycle: 1800000 (Active=1, SRAM R=21091, W=9856, Flash R=71885)
+[PROGRESS] Cycle: 2000000 (Active=1, SRAM R=24254, W=11177, Flash R=79744)
+[PROGRESS] Cycle: 2200000 (Active=1, SRAM R=27318, W=12351, Flash R=87808)
+[PROGRESS] Cycle: 2400000 (Active=1, SRAM R=30543, W=13755, Flash R=95570)
+[PROGRESS] Cycle: 2600000 (Active=1, SRAM R=33732, W=15163, Flash R=103320)
+[TB] CONV2_END (+1673453 cycles)
+[PROGRESS] Cycle: 2800000 (Active=1, SRAM R=36712, W=16228, Flash R=111366)
+[PROGRESS] Cycle: 3000000 (Active=1, SRAM R=39699, W=17174, Flash R=119436)
+[PROGRESS] Cycle: 3200000 (Active=1, SRAM R=42687, W=18120, Flash R=127506)
+[TB] CONV3_END (+611456 cycles)
+[TB] INFER_END at cycle 3306238 (duration: 3301202 cycles)
+[TB] RESULT_PRED -> predicted class 0 (expected 0)
+[TB] STACK_HIGH_WATER mark: 424 bytes
+[TB] MARK_DONE received at cycle 3310743 with code 0xc0dec0de
+================================================================================
+P0.4 16 KiB INFERENCE EXECUTION SUMMARY
+================================================================================
+Total simulation cycles : 3310743
+Inference ROI cycles    : 3301203
+  Conv1 cycles          : 994902
+  Conv2 cycles          : 1673453
+  Conv3 cycles          : 611456
+  GAP+FC cycles         : 21392
+Canary at 0x00003A00    : 0xcafebabe (Status:    INTACT (PASS))
+Measured Stack High-Water: 424 bytes (Reserved: 1536 bytes)
+SRAM OOB Violations     : 0
+Flash Write Violations  : 0
+Memory Traffic (ROI):
+  Instruction Fetches   : 855920
+  SRAM Data Reads       : 45101
+  SRAM Data Writes      : 18588
+  Flash Data Reads      : 131008
+  Stack Loads / Stores  : 34573 / 14428
+PCPI Custom Instructions:
+  INT8 Dot Products     : 122944
+  INT4 Dot Products     : 0
+  INT2 Dot Products     : 0
+Classification Result   : Predicted=0, Expected=0 [   MATCH]
+================================================================================
+tb_p04_inference.v:309: $finish called at 33107465000 (1ps)

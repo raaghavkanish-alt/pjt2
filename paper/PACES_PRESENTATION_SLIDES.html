@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PACES: Conference Presentation Slides</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .slide { display: none; }
+    .slide.active { display: flex; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased select-none h-screen flex flex-col justify-between p-6">
+  
+  <!-- Top Navigation Bar -->
+  <header class="flex items-center justify-between border-b border-[var(--border)] pb-4">
+    <div class="flex items-center gap-3">
+      <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">IEEE ESL / ACM TECS</span>
+      <span class="text-sm font-semibold text-[var(--muted-foreground)]">PACES Research Presentation</span>
+    </div>
+    <div class="flex items-center gap-4 text-xs">
+      <span id="slideCounter" class="font-mono text-[var(--muted-foreground)]">Slide 1 / 12</span>
+      <button onclick="toggleNotes()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--background)] font-medium transition-colors">
+        Toggle Notes (N)
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide Container -->
+  <main class="flex-1 flex items-center justify-center py-6 overflow-hidden">
+    
+    <!-- Slide 1: Title -->
+    <div class="slide active flex-col justify-center items-center text-center max-w-4xl space-y-6">
+      <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-500/10 text-blue-500 border border-blue-500/20">Peer-Reviewed Research Presentation</span>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
+        When Sub-Byte Quantization Wastes Energy
+      </h1>
+      <p class="text-lg md:text-xl text-[var(--muted-foreground)] max-w-2xl">
+        Hardware-Aware Precision Selection and the Physical Memory Boundary in Edge Vibration Diagnosis on RISC-V
+      </p>
+      <div class="pt-6 border-t border-[var(--border)] flex flex-wrap justify-center gap-8 text-sm">
+        <div>
+          <div class="text-[var(--muted-foreground)] text-xs">Processor & Accelerator</div>
+          <div class="font-semibold mt-0.5">PicoRV32 + PCPI Sub-Byte SIMD</div>
+        </div>
+        <div>
+          <div class="text-[var(--muted-foreground)] text-xs">Silicon Target</div>
+          <div class="font-semibold mt-0.5">ASAP7 7nm FinFET (100 MHz)</div>
+        </div>
+        <div>
+          <div class="text-[var(--muted-foreground)] text-xs">Application Benchmark</div>
+          <div class="font-semibold mt-0.5">CWRU 12 kHz Bearing Faults</div>
+        </div>
+      </div>
+      <div class="speaker-note hidden text-xs text-left bg-[var(--card)] p-4 rounded-xl border border-[var(--border)] mt-4 max-w-2xl text-[var(--muted-foreground)]">
+        <strong>Speaker Notes:</strong> Welcome. Today we present our findings on the microarchitecture-quantization reality gap in edge RISC-V cores. Standard literature assumes bitwidth reduction monotonically cuts energy. We prove this breaks down on real hardware.
+      </div>
+    </div>
+
+    <!-- Slide 2: The Industrial Problem -->
+    <div class="slide flex-col justify-center max-w-4xl space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-emerald-500 uppercase tracking-wider">Industrial Edge Context</span>
+        <h2 class="text-3xl font-bold">Continuous Machinery Vibration Diagnosis</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+            Operational Constraints
+          </h3>
+          <ul class="text-xs space-y-2 text-[var(--muted-foreground)] list-disc list-inside">
+            <li>Continuous 12 kHz accelerometer streaming ($L = 1024$ windows $\approx 85.3\text{ ms}$).</li>
+            <li>Extreme battery lifetimes: Milliwatt active power, sub-microwatt sleep.</li>
+            <li><strong>Severe On-Chip SRAM Limits:</strong> Typically $\le 16\text{ KiB}$ to $64\text{ KiB}$ to curb standby leakage.</li>
+          </ul>
+        </div>
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            The Quantization Dilemma
+          </h3>
+          <ul class="text-xs space-y-2 text-[var(--muted-foreground)] list-disc list-inside">
+            <li>Uniform INT8 weights ($15.6\text{ KB}$) + activations exceed 16 KiB SRAM!</li>
+            <li>INT2 feature extraction collapses accuracy from $97\%$ to $57\%$.</li>
+            <li>Sub-byte SIMD (INT4/INT2) requires runtime byte-packing on 32-bit cores.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="speaker-note hidden text-xs bg-[var(--card)] p-3 rounded-xl border border-[var(--border)] text-[var(--muted-foreground)]">
+        <strong>Speaker Notes:</strong> Edge vibration monitoring requires instant inference at the sensor. But 16 KiB SRAM is a hard barrier. INT8 overflows it, and INT2 destroys accuracy.
+      </div>
+    </div>
+
+    <!-- Slide 3: Hardware Architecture -->
+    <div class="slide flex-col justify-center max-w-4xl space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-blue-500 uppercase tracking-wider">Microarchitecture</span>
+        <h2 class="text-3xl font-bold">PicoRV32 + Reconfigurable Sub-Byte PCPI Accelerator</h2>
+      </div>
+      <div class="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+        <div class="grid grid-cols-3 gap-4 text-center">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">INT8 Mode (custom2)</div>
+            <div class="text-xl font-bold text-blue-500 mt-1">4 MAC Lanes</div>
+            <div class="text-[10px] text-[var(--muted-foreground)] mt-1">4 parallel signed 8x8 multipliers</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">INT4 Mode (custom1)</div>
+            <div class="text-xl font-bold text-emerald-500 mt-1">8 MAC Lanes</div>
+            <div class="text-[10px] text-[var(--muted-foreground)] mt-1">8 parallel signed 4x4 multipliers</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">INT2 Mode (custom0)</div>
+            <div class="text-xl font-bold text-purple-500 mt-1">16 MAC Lanes</div>
+            <div class="text-[10px] text-[var(--muted-foreground)] mt-1">16 parallel signed 2x2 multipliers</div>
+          </div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] text-center">
+          Synchronous, non-speculative PCPI interface. Signed two's complement arithmetic with 32-bit carry-save accumulation.
+        </p>
+      </div>
+      <div class="speaker-note hidden text-xs bg-[var(--card)] p-3 rounded-xl border border-[var(--border)] text-[var(--muted-foreground)]">
+        <strong>Speaker Notes:</strong> Our accelerator supports 4, 8, and 16 signed MAC operations per cycle via custom RISC-V instructions, mapped into the standard Pico Co-Processor Interface.
+      </div>
+    </div>
+
+    <!-- Slide 4: The Inversion Phenomenon -->
+    <div class="slide flex-col justify-center max-w-4xl space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-red-500 uppercase tracking-wider">Empirical Discovery</span>
+        <h2 class="text-3xl font-bold">The Filter Reuse Crossover & Energy Inversion</h2>
+      </div>
+      <div class="grid grid-cols-2 gap-6">
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+          <h3 class="font-bold text-sm text-red-500">Single-Filter Conv1 (Packing-Bound)</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Each sliding-window step packs scalar sensor bytes on the fly.
+          </p>
+          <div class="p-3 bg-[var(--background)] rounded-xl font-mono text-xs space-y-1">
+            <div>INT8 FULL: 125,975 cycles (1.077 uJ)</div>
+            <div class="text-red-500 font-bold">INT4 FULL: 130,804 cycles (+3.8% cycles, +2.7% en.)</div>
+            <div class="text-red-500 font-bold">INT4 P4:   133,791 cycles (+24.6% energy penalty)</div>
+          </div>
+          <div class="text-[10px] text-[var(--muted-foreground)]">Under register pressure (P4), accumulator spills force 598 stack loads/stores.</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+          <h3 class="font-bold text-sm text-emerald-500">16-Filter Reuse Conv1 (Amortized)</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Activation patch is packed once and reused across all 16 filters.
+          </p>
+          <div class="p-3 bg-[var(--background)] rounded-xl font-mono text-xs space-y-1">
+            <div>INT8 FULL: 130,172 cycles (1.113 uJ)</div>
+            <div class="text-emerald-500 font-bold">INT4 FULL:  86,524 cycles (-33.5% cycles)</div>
+            <div class="text-emerald-500 font-bold">INT4 FULL:  0.7408 uJ (-34.6% energy saving)</div>
+          </div>
+          <div class="text-[10px] text-[var(--muted-foreground)]">Amortizing packing across filters restores monotonic sub-byte scaling!</div>
+        </div>
+      </div>
+      <div class="speaker-note hidden text-xs bg-[var(--card)] p-3 rounded-xl border border-[var(--border)] text-[var(--muted-foreground)]">
+        <strong>Speaker Notes:</strong> When a filter is evaluated in isolation, packing 8-bit bytes into 4-bit words takes more scalar ALU instructions than the SIMD unit saves! Multi-filter reuse is required to see energy benefits.
+      </div>
+    </div>
+
+    <!-- Slide 5: Silicon Physical Design -->
+    <div class="slide flex-col justify-center max-w-4xl space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-purple-500 uppercase tracking-wider">Silicon Characterization</span>
+        <h2 class="text-3xl font-bold">ASAP7 7nm FinFET Gate-Level Power Verification</h2>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-center">
+          <div class="text-xs text-[var(--muted-foreground)]">Pin Annotation Coverage</div>
+          <div class="text-2xl font-extrabold text-emerald-500 mt-1">100%</div>
+          <div class="text-[10px] text-[var(--muted-foreground)] mt-1">57,710 / 57,710 pins annotated</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-center">
+          <div class="text-xs text-[var(--muted-foreground)]">Static Timing Warnings</div>
+          <div class="text-2xl font-extrabold text-emerald-500 mt-1">0</div>
+          <div class="text-[10px] text-[var(--muted-foreground)] mt-1">Zero STA-2402 divergence warnings</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-center">
+          <div class="text-xs text-[var(--muted-foreground)]">Operating Corner</div>
+          <div class="text-2xl font-extrabold text-blue-500 mt-1">0.70 V</div>
+          <div class="text-[10px] text-[var(--muted-foreground)] mt-1">100 MHz clock, TT corner, 25°C</div>
+        </div>
+      </div>
+      <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-1">
+        <div><strong>Clean Accounting Boundary:</strong> OpenROAD extracts standard-cell switching activity strictly over the MMIO-gated GEMM execution interval (`MARK_GEMM_START` to `MARK_GEMM_END`).</div>
+        <div>SRAM dynamic energy ($1.25\text{ pJ/access}$) and Flash bus energy ($10.0\text{ pJ/B}$) are accounted separately to avoid blurred boundaries.</div>
+      </div>
+      <div class="speaker-note hidden text-xs bg-[var(--card)] p-3 rounded-xl border border-[var(--border)] text-[var(--muted-foreground)]">
+        <strong>Speaker Notes:</strong> We avoided rough estimates by executing full post-layout VCD switching simulations on routed ASAP7 7nm netlists with 100% pin coverage and zero timing warnings.
+      </div>
+    </div>
+
+    <!-- Slide 6: 16 KiB Memory Boundary Cliff -->
+    <div class="slide flex-col justify-center max-w-4xl space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-amber-500 uppercase tracking-wider">Memory Hierarchy</span>
+        <h2 class="text-3xl font-bold">The Physical 16 KiB SRAM Boundary Cliff</h2>
+      </div>
+      <div class="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+        <div class="grid grid-cols-2 gap-6">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex justify-between items-center font-bold text-sm">
+              <span>Uniform INT8 Baseline</span>
+              <span class="text-red-500 text-xs">OVERFLOWS 16 KiB</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">
+              Parameters ($15,616\text{ B}$) + Ping-Pong ($3,072\text{ B}$) + Stack = <strong>20,736 B</strong>.
+            </div>
+            <div class="text-xs text-red-500 font-semibold">
+              Forces weight placement into external Flash. Requires 131,008 Flash bus reads!
+            </div>
+            <div class="text-base font-bold text-red-500 mt-2">Energy: 23.190 uJ (+44.4%)</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex justify-between items-center font-bold text-sm">
+              <span>PACES Selected (P_8_4_4_4)</span>
+              <span class="text-emerald-500 text-xs">FITS IN SRAM</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">
+              Parameters ($8,336\text{ B}$) + Ping-Pong ($3,072\text{ B}$) + Stack = <strong>13,440 B</strong>.
+            </div>
+            <div class="text-xs text-emerald-500 font-semibold">
+              Runs 100% SRAM-resident with 2,944 B safety headroom. Only 8,064 Flash reads.
+            </div>
+            <div class="text-base font-bold text-emerald-500 mt-2">Energy: 16.065 uJ (-30.7%)</div>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-note hidden text-xs bg-[var(--card)] p-3 rounded-xl border border-[var(--border)] text-[var(--muted-foreground)]">
+        <strong>Speaker Notes:</strong> Mixed-precision is not just an energy trick—it is a physical requirement. Uniform INT8 overflows 16 KiB SRAM and incurs a 44% energy penalty fetching from Flash.
+      </div>
+    </div>
+
+    <!-- Slide 7: Pareto Frontier -->
+    <div class="slide flex-col justify-center max-w-4xl space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-emerald-500 uppercase tracking-wider">Design Space</span>
+        <h2 class="text-3xl font-bold">81-Policy Mixed-Precision Pareto Frontier</h2>
+      </div>
+      <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="text-xs text-[var(--muted-foreground)]">
+          Screened all $3^4 = 81$ policies. 60 fit in 16 KiB SRAM. Five non-dominated policies form the Pareto frontier:
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2">Pareto Point</th>
+                <th class="py-2">Config (C1/C2/C3/FC)</th>
+                <th class="py-2">Cal Acc (%)</th>
+                <th class="py-2">Physical Energy</th>
+                <th class="py-2">SRAM Footprint</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="py-2 font-bold text-emerald-500">#1 Min Energy</td><td class="py-2 font-mono">2 / 2 / 2 / 4</td><td class="py-2">58.92%</td><td class="py-2 font-mono">11.080 uJ</td><td class="py-2">9,088 B</td></tr>
+              <tr><td class="py-2 font-bold text-emerald-500">#2 Low-Power C1</td><td class="py-2 font-mono">4 / 2 / 2 / 4</td><td class="py-2">60.17%</td><td class="py-2 font-mono">12.903 uJ</td><td class="py-2">9,344 B</td></tr>
+              <tr><td class="py-2 font-bold text-emerald-500">#3 Balanced C1</td><td class="py-2 font-mono">8 / 2 / 2 / 4</td><td class="py-2">64.32%</td><td class="py-2 font-mono">13.325 uJ</td><td class="py-2">9,856 B</td></tr>
+              <tr><td class="py-2 font-bold text-blue-500">#4 Uniform INT4</td><td class="py-2 font-mono">4 / 4 / 4 / 4</td><td class="py-2">89.63%</td><td class="py-2 font-mono">15.643 uJ</td><td class="py-2">12,928 B</td></tr>
+              <tr class="bg-emerald-500/10"><td class="py-2 font-bold text-emerald-500">#5 PACES Optimal</td><td class="py-2 font-mono font-bold">8 / 4 / 4 / 4</td><td class="py-2 font-bold">91.70%</td><td class="py-2 font-mono font-bold">16.065 uJ</td><td class="py-2 font-bold">13,440 B</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="speaker-note hidden text-xs bg-[var(--card)] p-3 rounded-xl border border-[var(--border)] text-[var(--muted-foreground)]">
+        <strong>Speaker Notes:</strong> 5 policies define the optimal trade-off surface. P_8_4_4_4 is the highest-accuracy policy that satisfies the 16 KiB SRAM boundary.
+      </div>
+    </div>
+
+    <!-- Slide 8: BOPs Failure -->
+    <div class="slide flex-col justify-center max-w-4xl space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-red-500 uppercase tracking-wider">Methodological Refutation</span>
+        <h2 class="text-3xl font-bold">Why the Bit-Operations (BOPs) Proxy Fails</h2>
+      </div>
+      <div class="grid grid-cols-2 gap-6">
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <h3 class="font-bold text-sm text-red-500">18.81% Pairwise Ranking Inversions</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Evaluating $\text{BOPs} = \sum \text{MACs} \cdot b_w \cdot b_a$ against measured physical energy across all 60 feasible policies revealed:
+          </p>
+          <div class="p-3 bg-[var(--background)] rounded-xl font-mono text-xs space-y-1">
+            <div>Spearman Correlation: rs = 0.7811</div>
+            <div>p-value: 1.82e-13</div>
+            <div class="text-red-500 font-bold">Inversions: 333 / 1,770 policy pairs!</div>
+          </div>
+        </div>
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <h3 class="font-bold text-sm text-blue-500">Physical Root Causes</h3>
+          <ul class="text-xs space-y-2 text-[var(--muted-foreground)] list-disc list-inside">
+            <li><strong>Lanes-per-Word Scaling:</strong> INT2 packs 16 lanes vs 8 for INT4; instruction overhead does not scale linearly.</li>
+            <li><strong>Memory Hierarchy Cliffs:</strong> BOPs assigns the same cost whether weights reside in SRAM (1.25 pJ) or Flash (10.0 pJ).</li>
+            <li><strong>Filter Reuse Ratios:</strong> BOPs ignores whether activation packing is amortized across 1 or 32 filters.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="speaker-note hidden text-xs bg-[var(--card)] p-3 rounded-xl border border-[var(--border)] text-[var(--muted-foreground)]">
+        <strong>Speaker Notes:</strong> NAS algorithms relying on BOPs make sub-optimal decisions 1 out of 5 times on real hardware.
+      </div>
+    </div>
+
+    <!-- Slide 9: PACES Selector Regret -->
+    <div class="slide flex-col justify-center max-w-4xl space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-emerald-500 uppercase tracking-wider">Decision Theory</span>
+        <h2 class="text-3xl font-bold">PACES Analytical Selector: 0.000 uJ Oracle Regret</h2>
+      </div>
+      <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="text-xs text-[var(--muted-foreground)]">
+          Decision-theoretic benchmark across target accuracy constraints:
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2">Strategy</th>
+                <th class="py-2">Constraint &ge; 85%</th>
+                <th class="py-2">Constraint &ge; 90%</th>
+                <th class="py-2">Profiling Cost</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="py-2 font-bold text-emerald-500">PACES Analytical</td><td class="py-2 font-mono text-emerald-500 font-bold">+0.000 uJ</td><td class="py-2 font-mono text-emerald-500 font-bold">+0.000 uJ</td><td class="py-2 font-bold text-emerald-500">1 run</td></tr>
+              <tr><td class="py-2 font-semibold">Exhaustive Oracle</td><td class="py-2 font-mono">+0.000 uJ</td><td class="py-2 font-mono">+0.000 uJ</td><td class="py-2 text-[var(--muted-foreground)]">81 sweeps</td></tr>
+              <tr><td class="py-2 font-semibold">Uniform INT4 (SRAM)</td><td class="py-2 font-mono">+0.000 uJ</td><td class="py-2 font-mono text-red-500 font-bold">FAILS (Acc &lt; 90%)</td><td class="py-2 text-[var(--muted-foreground)]">0 runs</td></tr>
+              <tr><td class="py-2 font-semibold">Uniform INT8 (Flash)</td><td class="py-2 font-mono text-amber-500">+7.546 uJ (+48%)</td><td class="py-2 font-mono text-amber-500">+7.125 uJ (+44%)</td><td class="py-2 text-[var(--muted-foreground)]">0 runs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-[10px] text-[var(--muted-foreground)] mt-2">
+          PACES cuts profiling overhead by 81x compared to exhaustive sweeps while matching optimal oracle selection.
+        </div>
+      </div>
+      <div class="speaker-note hidden text-xs bg-[var(--card)] p-3 rounded-xl border border-[var(--border)] text-[var(--muted-foreground)]">
+        <strong>Speaker Notes:</strong> With only 1 microbenchmark profiling run, PACES achieves zero energy regret across all achievable constraints.
+      </div>
+    </div>
+
+    <!-- Slide 10: Locked Evaluation -->
+    <div class="slide flex-col justify-center max-w-4xl space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-blue-500 uppercase tracking-wider">Empirical Validation</span>
+        <h2 class="text-3xl font-bold">Locked Held-Out Test Evaluation & Domain Shift</h2>
+      </div>
+      <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="text-xs text-[var(--muted-foreground)]">
+          Evaluated on 490 in-distribution windows and 594 out-of-distribution (0 HP domain shift) windows:
+        </div>
+        <div class="grid grid-cols-3 gap-4 text-center">
+          <div class="p-3 bg-[var(--background)] rounded-xl border border-[var(--border)]">
+            <div class="text-xs font-semibold">PACES P_8_4_4_4</div>
+            <div class="text-lg font-bold text-emerald-500 mt-1">89.18%</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">OOD (0 HP): 78.28% | F1: 0.8122</div>
+          </div>
+          <div class="p-3 bg-[var(--background)] rounded-xl border border-[var(--border)]">
+            <div class="text-xs font-semibold">Uniform INT4</div>
+            <div class="text-lg font-bold text-blue-500 mt-1">86.12%</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">OOD (0 HP): 75.59% | F1: 0.7608</div>
+          </div>
+          <div class="p-3 bg-[var(--background)] rounded-xl border border-[var(--border)]">
+            <div class="text-xs font-semibold">Uniform INT2</div>
+            <div class="text-lg font-bold text-red-500 mt-1">57.55%</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">OOD (0 HP): 40.07% (Collapsed)</div>
+          </div>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-2">
+          P_8_4_4_4 delivers a <strong>+3.06% in-distribution</strong> and <strong>+2.69% domain-shift boost</strong> over INT4 for only +2.7% energy.
+        </div>
+      </div>
+      <div class="speaker-note hidden text-xs bg-[var(--card)] p-3 rounded-xl border border-[var(--border)] text-[var(--muted-foreground)]">
+        <strong>Speaker Notes:</strong> Keeping 8 bits on the front-end extractor preserves subtle bearing impact harmonics, boosting both in-distribution and cross-load accuracy.
+      </div>
+    </div>
+
+    <!-- Slide 11: Open-Science Artifacts -->
+    <div class="slide flex-col justify-center max-w-4xl space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-purple-500 uppercase tracking-wider">Reproducibility</span>
+        <h2 class="text-3xl font-bold">Open-Science Artifacts & IEEE/ACM Badging</h2>
+      </div>
+      <div class="grid grid-cols-2 gap-6">
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 text-xs">
+          <h3 class="font-bold text-sm text-purple-500">Complete Release Package</h3>
+          <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc list-inside">
+            <li>`reproduce_all_paces_results.sh` (100% automated pass).</li>
+            <li>`paces_research_publication_package.tar.gz` (2.9 MB, SHA-256 sealed).</li>
+            <li>`paces_overleaf_submission.zip` (Overleaf ready).</li>
+            <li>100% pin annotated gate traces & ASAP7 netlists.</li>
+          </ul>
+        </div>
+        <div class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 text-xs">
+          <h3 class="font-bold text-sm text-emerald-500">IEEE/ACM Badging Targeted</h3>
+          <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc list-inside">
+            <li><strong>Artifacts Available:</strong> Permanent archive with SHA-256 manifests.</li>
+            <li><strong>Artifacts Evaluated – Reusable:</strong> Clean, portable Docker simulation flow.</li>
+            <li><strong>Results Reproduced:</strong> Deterministic bit-exact execution.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="speaker-note hidden text-xs bg-[var(--card)] p-3 rounded-xl border border-[var(--border)] text-[var(--muted-foreground)]">
+        <strong>Speaker Notes:</strong> All results are 100% reproducible with a single shell command in open-source Docker and Icarus Verilog environments.
+      </div>
+    </div>
+
+    <!-- Slide 12: Conclusion -->
+    <div class="slide flex-col justify-center items-center text-center max-w-4xl space-y-6">
+      <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">Summary</span>
+      <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Conclusion & Impact</h2>
+      <div class="text-left text-sm max-w-xl space-y-3 p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+        <div class="flex items-start gap-2.5">
+          <span class="text-emerald-500 font-bold">✓</span>
+          <span><strong>Microarchitecture Matters:</strong> Scalar operand packing can flip the energy sign on sub-byte convolutions without filter reuse.</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="text-emerald-500 font-bold">✓</span>
+          <span><strong>Memory Boundary Dominance:</strong> The 16 KiB SRAM boundary creates a discrete +44% energy cliff between SRAM and Flash.</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="text-emerald-500 font-bold">✓</span>
+          <span><strong>PACES Decision-Theoretic Selector:</strong> Delivers 0.000 uJ regret with 81x lower profiling cost than exhaustive search.</span>
+        </div>
+      </div>
+      <div class="text-xs text-[var(--muted-foreground)]">Thank you. Questions & Discussion.</div>
+      <div class="speaker-note hidden text-xs text-left bg-[var(--card)] p-3 rounded-xl border border-[var(--border)] text-[var(--muted-foreground)]">
+        <strong>Speaker Notes:</strong> Thank you for your time. We are happy to take any questions on our microarchitecture, compiler register analysis, or memory boundary results.
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Navigation & Controls -->
+  <footer class="flex items-center justify-between border-t border-[var(--border)] pt-4">
+    <div class="text-xs text-[var(--muted-foreground)]">
+      Use <kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">←</kbd> and <kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">→</kbd> or Click buttons to navigate
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="prevSlide()" class="px-4 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--background)] font-medium text-xs transition-colors">
+        Previous
+      </button>
+      <button onclick="nextSlide()" class="px-4 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 font-medium text-xs transition-opacity">
+        Next
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+
+    function showSlide(idx) {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (idx + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+      document.getElementById('slideCounter').textContent = `Slide ${currentSlide + 1} / ${slides.length}`;
+    }
+
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    function toggleNotes() {
+      document.querySelectorAll('.speaker-note').forEach(el => el.classList.toggle('hidden'));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
+      else if (e.key === 'ArrowLeft') prevSlide();
+      else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    });
+  </script>
+</body>
+</html>

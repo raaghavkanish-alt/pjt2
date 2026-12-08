@@ -1,0 +1,2 @@
+roi_cycles,total_cycles,roi_start_cycle,roi_end_cycle,roi_start_time_ns,roi_end_time_ns,roi_insn_fetches,roi_dmem_reads,roi_dmem_writes,roi_total_mem_tx,roi_rf_reads,roi_rf_writes,roi_custom_int2,roi_custom_int4,roi_custom_int8,roi_stack_loads,roi_stack_stores,captured_reuse_level,captured_packing_invocations,checksum,oracle_status_code,oracle_pass
+34619,441542,13295,47914,132975.0,479165.0,9824,1536,128,11488,13905,7630,0,512,0,512,64,8,8,-6992,0xc0dec0de,1

@@ -1,0 +1,386 @@
+{
+  "policies": {
+    "mixed1": {
+      "bitwidths": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 8
+      },
+      "total_weight_bytes": 8448,
+      "bias_bytes": 232,
+      "total_param_bytes": 8680,
+      "ping_pong_bytes": 3072,
+      "stack_bytes": 1536,
+      "sram_resident_total": 13544,
+      "fits_16k_sram": true,
+      "m_conv1": 237,
+      "shift_conv1": 16,
+      "m_conv2": 197,
+      "shift_conv2": 16,
+      "m_conv3": 4841,
+      "shift_conv3": 16,
+      "m_fc": 822,
+      "shift_fc": 16,
+      "golden_runs": [
+        {
+          "sample_index": 0,
+          "true_label": 0,
+          "pred_class": 0,
+          "correct": true,
+          "conv1_checksum": 1604,
+          "conv2_checksum": 0,
+          "conv3_checksum": 0,
+          "gap_checksum": 0,
+          "logits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "sample_index": 1,
+          "true_label": 1,
+          "pred_class": 0,
+          "correct": false,
+          "conv1_checksum": 7593,
+          "conv2_checksum": 105,
+          "conv3_checksum": 19,
+          "gap_checksum": 0,
+          "logits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "sample_index": 2,
+          "true_label": 2,
+          "pred_class": 0,
+          "correct": false,
+          "conv1_checksum": 3198,
+          "conv2_checksum": 0,
+          "conv3_checksum": 0,
+          "gap_checksum": 0,
+          "logits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "sample_index": 3,
+          "true_label": 3,
+          "pred_class": 3,
+          "correct": true,
+          "conv1_checksum": 15065,
+          "conv2_checksum": 475,
+          "conv3_checksum": 366,
+          "gap_checksum": 7,
+          "logits": [
+            -386,
+            -22,
+            56,
+            194
+          ]
+        }
+      ]
+    },
+    "int8": {
+      "bitwidths": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 8
+      },
+      "total_weight_bytes": 15616,
+      "bias_bytes": 232,
+      "total_param_bytes": 15848,
+      "ping_pong_bytes": 3072,
+      "stack_bytes": 1536,
+      "sram_resident_total": 20712,
+      "fits_16k_sram": false,
+      "m_conv1": 237,
+      "shift_conv1": 16,
+      "m_conv2": 197,
+      "shift_conv2": 16,
+      "m_conv3": 267,
+      "shift_conv3": 16,
+      "m_fc": 45,
+      "shift_fc": 16,
+      "golden_runs": [
+        {
+          "sample_index": 0,
+          "true_label": 0,
+          "pred_class": 0,
+          "correct": true,
+          "conv1_checksum": 1604,
+          "conv2_checksum": 1089,
+          "conv3_checksum": 963,
+          "gap_checksum": 41,
+          "logits": [
+            704,
+            -200,
+            -428,
+            -931
+          ]
+        },
+        {
+          "sample_index": 1,
+          "true_label": 1,
+          "pred_class": 3,
+          "correct": false,
+          "conv1_checksum": 7593,
+          "conv2_checksum": 6350,
+          "conv3_checksum": 5994,
+          "gap_checksum": 351,
+          "logits": [
+            -5415,
+            1672,
+            264,
+            1992
+          ]
+        },
+        {
+          "sample_index": 2,
+          "true_label": 2,
+          "pred_class": 3,
+          "correct": false,
+          "conv1_checksum": 3198,
+          "conv2_checksum": 2502,
+          "conv3_checksum": 2314,
+          "gap_checksum": 122,
+          "logits": [
+            -2985,
+            360,
+            782,
+            1484
+          ]
+        },
+        {
+          "sample_index": 3,
+          "true_label": 3,
+          "pred_class": 3,
+          "correct": true,
+          "conv1_checksum": 15065,
+          "conv2_checksum": 13099,
+          "conv3_checksum": 14154,
+          "gap_checksum": 857,
+          "logits": [
+            -15430,
+            3038,
+            2721,
+            7985
+          ]
+        }
+      ]
+    },
+    "int4": {
+      "bitwidths": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "total_weight_bytes": 7808,
+      "bias_bytes": 232,
+      "total_param_bytes": 8040,
+      "ping_pong_bytes": 3072,
+      "stack_bytes": 1536,
+      "sram_resident_total": 12904,
+      "fits_16k_sram": true,
+      "m_conv1": 237,
+      "shift_conv1": 16,
+      "m_conv2": 3571,
+      "shift_conv2": 16,
+      "m_conv3": 4841,
+      "shift_conv3": 16,
+      "m_fc": 14914,
+      "shift_fc": 16,
+      "golden_runs": [
+        {
+          "sample_index": 0,
+          "true_label": 0,
+          "pred_class": 0,
+          "correct": true,
+          "conv1_checksum": 0,
+          "conv2_checksum": 0,
+          "conv3_checksum": 0,
+          "gap_checksum": 0,
+          "logits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "sample_index": 1,
+          "true_label": 1,
+          "pred_class": 0,
+          "correct": false,
+          "conv1_checksum": 82,
+          "conv2_checksum": 2,
+          "conv3_checksum": 0,
+          "gap_checksum": 0,
+          "logits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "sample_index": 2,
+          "true_label": 2,
+          "pred_class": 0,
+          "correct": false,
+          "conv1_checksum": 0,
+          "conv2_checksum": 0,
+          "conv3_checksum": 0,
+          "gap_checksum": 0,
+          "logits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "sample_index": 3,
+          "true_label": 3,
+          "pred_class": 2,
+          "correct": false,
+          "conv1_checksum": 447,
+          "conv2_checksum": 260,
+          "conv3_checksum": 161,
+          "gap_checksum": 1,
+          "logits": [
+            -6,
+            -1,
+            3,
+            2
+          ]
+        }
+      ]
+    },
+    "int2": {
+      "bitwidths": {
+        "conv1": 2,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 2
+      },
+      "total_weight_bytes": 3904,
+      "bias_bytes": 232,
+      "total_param_bytes": 4136,
+      "ping_pong_bytes": 3072,
+      "stack_bytes": 1536,
+      "sram_resident_total": 9000,
+      "fits_16k_sram": true,
+      "m_conv1": 237,
+      "shift_conv1": 16,
+      "m_conv2": 24995,
+      "shift_conv2": 16,
+      "m_conv3": 33884,
+      "shift_conv3": 16,
+      "m_fc": 730776,
+      "shift_fc": 16,
+      "golden_runs": [
+        {
+          "sample_index": 0,
+          "true_label": 0,
+          "pred_class": 0,
+          "correct": true,
+          "conv1_checksum": 0,
+          "conv2_checksum": 0,
+          "conv3_checksum": 0,
+          "gap_checksum": 0,
+          "logits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "sample_index": 1,
+          "true_label": 1,
+          "pred_class": 0,
+          "correct": false,
+          "conv1_checksum": 0,
+          "conv2_checksum": 0,
+          "conv3_checksum": 0,
+          "gap_checksum": 0,
+          "logits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "sample_index": 2,
+          "true_label": 2,
+          "pred_class": 0,
+          "correct": false,
+          "conv1_checksum": 0,
+          "conv2_checksum": 0,
+          "conv3_checksum": 0,
+          "gap_checksum": 0,
+          "logits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "sample_index": 3,
+          "true_label": 3,
+          "pred_class": 0,
+          "correct": false,
+          "conv1_checksum": 0,
+          "conv2_checksum": 0,
+          "conv3_checksum": 0,
+          "gap_checksum": 0,
+          "logits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "samples": [
+    {
+      "sample_index": 0,
+      "source_test_index": 0,
+      "true_label": 0,
+      "raw_sha256": "db043899e9faff3eb1b304a3c6406abe398197ec9b51a485023c97c531d23b94"
+    },
+    {
+      "sample_index": 1,
+      "source_test_index": 282,
+      "true_label": 1,
+      "raw_sha256": "d9efd04ad06c8aeb8c9a670c5b7527be63d5290e56315d8c467c850d1c19b3fb"
+    },
+    {
+      "sample_index": 2,
+      "source_test_index": 352,
+      "true_label": 2,
+      "raw_sha256": "d9edc49355f562cd78e04e3e062f92015e58d8934622cee0e74e39c3db415cbc"
+    },
+    {
+      "sample_index": 3,
+      "source_test_index": 421,
+      "true_label": 3,
+      "raw_sha256": "de0d11a956019efe37eb68e4e6b5734c058317ed8a2e9d006d7672b20d056506"
+    }
+  ]
+}

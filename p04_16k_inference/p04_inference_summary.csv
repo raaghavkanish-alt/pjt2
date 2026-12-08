@@ -1,0 +1,5 @@
+config,placement,weights_bytes,sram_alloc_bytes,stack_watermark_bytes,canary_pass,sram_clean,infer_cycles,conv1_cycles,conv2_cycles,conv3_cycles,gap_fc_cycles,sram_reads,sram_writes,flash_dreads,custom_ops,pred_class
+mixed1,SRAM-Resident,8448,13544,260,True,True,2442820,997468,1038765,385189,21398,118237,17710,8064,77888,0
+int4,SRAM-Resident,7808,12904,256,True,True,2379809,933038,1038771,387558,20442,106877,25877,8064,61472,0
+int2,SRAM-Resident,3904,9000,204,True,True,1676573,652767,713485,289616,20705,51213,7536,8064,30736,0
+int8_flash,Flash-Resident Weights,15616,4864,424,True,True,3301203,994902,1673453,611456,21392,45101,18588,131008,122944,0

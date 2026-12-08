@@ -1,0 +1,18 @@
+Loading firmware: /mnt/d/vlsipak/research_paces_p0_rigorous/p02_crossover_audit/build_fw/fw_conv1_single_int8_full.hex
+WARNING: tb_p02_pipeline.v:322: $readmemh(/mnt/d/vlsipak/research_paces_p0_rigorous/p02_crossover_audit/build_fw/fw_conv1_single_int8_full.hex): Not enough words in the file for the requested range [0:32767].
+ROI_START at cycle 60941
+VCD info: dumpfile /home/kanish/vcd_tmp/gate_conv1_single_int8_full.vcd opened for output.
+ROI_END at cycle 187671 (ROI cycles: 126729)
+CHECKSUM = 76
+
+=== P0.2 EXPERIMENT EXECUTION REPORT ===
+Total simulation cycles: 1145873
+ROI Marked Cycles:       126730
+ROI Instruction Fetches: 34605
+ROI Data Reads/Writes:   4352 / 64
+ROI RF Reads/Writes:     50639 / 29932
+ROI Custom 2/4/8 Dot:    0 / 0 / 1024
+ROI Stack Loads/Stores:  0 / 0
+ORACLE VERIFICATION: PASS (All outputs matched integer reference)
+Wrote event metrics to events_test.csv
+tb_p02_pipeline.v:289: $finish called at 11458756000 (1ps)

@@ -1,0 +1,17 @@
+Loading firmware: build_fw/fw_conv1_reuse_int8_full.hex
+WARNING: tb_p02_pipeline.v:322: $readmemh(build_fw/fw_conv1_reuse_int8_full.hex): Not enough words in the file for the requested range [0:32767].
+ROI_START at cycle 16109
+ROI_END at cycle 45100 (ROI cycles: 28990)
+CHECKSUM = -192
+
+=== P0.2 EXPERIMENT EXECUTION REPORT ===
+Total simulation cycles: 1007262
+ROI Marked Cycles:       28991
+ROI Instruction Fetches: 8040
+ROI Data Reads/Writes:   1536 / 128
+ROI RF Reads/Writes:     12777 / 7123
+ROI Custom 2/4/8 Dot:    0 / 0 / 1024
+ROI Stack Loads/Stores:  256 / 64
+ORACLE VERIFICATION: PASS (All outputs matched integer reference)
+Wrote event metrics to events_conv1_reuse_int8_full.csv
+tb_p02_pipeline.v:289: $finish called at 10072646000 (1ps)

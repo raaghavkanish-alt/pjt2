@@ -1,0 +1,41 @@
+Loading firmware: /mnt/d/vlsipak/research_paces_p0_rigorous/p03d_shape_validation/build_fw/fw_shape2_int8_r8_full.hex
+WARNING: tb_p03d_gate_pipeline.v:356: $readmemh(/mnt/d/vlsipak/research_paces_p0_rigorous/p03d_shape_validation/build_fw/fw_shape2_int8_r8_full.hex): Not enough words in the file for the requested range [0:32767].
+[PROGRESS] Cycle: 0 (ROI: 0, Active: 0)
+[PROGRESS] Cycle: 25000 (ROI: 0, Active: 0)
+[PROGRESS] Cycle: 50000 (ROI: 0, Active: 0)
+[PROGRESS] Cycle: 75000 (ROI: 0, Active: 0)
+[MARKER] ROI_START: cycle=79870, time=798725000
+VCD info: dumpfile /home/kanish/vcd_p03d/gate_shape2_int8_r8_full.vcd opened for output.
+[PROGRESS] Cycle: 100000 (ROI: 20129, Active: 1)
+[MARKER] ROI_END: cycle=115108, time=1151105000 (ROI cycles: 35237)
+[CHECKSUM] actual=364
+[PROGRESS] Cycle: 125000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 150000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 175000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 200000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 225000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 250000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 275000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 300000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 325000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 350000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 375000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 400000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 425000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 450000 (ROI: 35238, Active: 0)
+[PROGRESS] Cycle: 475000 (ROI: 35238, Active: 0)
+ORACLE VERIFICATION: PASS (All 64 outputs matched independent integer oracle: 0xC0DEC0DE)
+
+=== P0.3c GATE-LEVEL EXECUTION REPORT ===
+Total simulation cycles: 485868
+ROI Cycles:              35238
+Reuse Level:             8
+Packing Invocations:     16
+ROI Instruction Fetches: 10161
+ROI Total Memory Tx:     12593
+ROI Custom INT4 / INT8:  0 / 1024
+ROI Stack Loads/Stores:  0 / 0
+Checksum:                364
+Oracle Status:           0xc0dec0de
+Wrote event metrics to /mnt/d/vlsipak/research_paces_p0_rigorous/p03d_shape_validation/events_gate_shape2_int8_r8_full.csv
+tb_p03d_gate_pipeline.v:317: $finish called at 4858715000 (1ps)

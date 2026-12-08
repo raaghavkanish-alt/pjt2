@@ -1,0 +1,20 @@
+Loading firmware: /mnt/d/vlsipak/research_paces_p0_rigorous/p03d_shape_validation/build_fw/fw_shape3_int8_r4_full.hex
+WARNING: tb_p03d_pipeline.v:342: $readmemh(/mnt/d/vlsipak/research_paces_p0_rigorous/p03d_shape_validation/build_fw/fw_shape3_int8_r4_full.hex): Not enough words in the file for the requested range [0:32767].
+[MARKER] ROI_START: cycle=283043, time=2830455000
+[MARKER] ROI_END: cycle=318147, time=3181495000 (ROI cycles: 35103)
+[CHECKSUM] actual=76
+ORACLE VERIFICATION: PASS (All 64 outputs matched independent integer oracle: 0xC0DEC0DE)
+
+=== P0.3c EXECUTION REPORT ===
+Total simulation cycles: 684425
+ROI Cycles:              35104
+Reuse Level:             4
+Packing Invocations:     8
+ROI Instruction Fetches: 10055
+ROI Total Memory Tx:     12647
+ROI Custom INT4 / INT8:  0 / 1024
+ROI Stack Loads/Stores:  0 / 0
+Checksum:                76
+Oracle Status:           0xc0dec0de
+Wrote event metrics to /mnt/d/vlsipak/research_paces_p0_rigorous/p03d_shape_validation/events_shape3_int8_r4_full.csv
+tb_p03d_pipeline.v:305: $finish called at 6844276000 (1ps)

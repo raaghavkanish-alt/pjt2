@@ -1,0 +1,20 @@
+Loading firmware: /mnt/d/vlsipak/research_paces_p0_rigorous/p03c_reuse_sweep/build_fw/fw_conv1_int4_r2_full.hex
+WARNING: tb_p03c_pipeline.v:342: $readmemh(/mnt/d/vlsipak/research_paces_p0_rigorous/p03c_reuse_sweep/build_fw/fw_conv1_int4_r2_full.hex): Not enough words in the file for the requested range [0:32767].
+[MARKER] ROI_START: cycle=13289, time=132915000
+[MARKER] ROI_END: cycle=99217, time=992195000 (ROI cycles: 85927)
+[CHECKSUM] actual=-6992
+ORACLE VERIFICATION: PASS (All 64 outputs matched independent integer oracle: 0xC0DEC0DE)
+
+=== P0.3c EXECUTION REPORT ===
+Total simulation cycles: 492848
+ROI Cycles:              85928
+Reuse Level:             2
+Packing Invocations:     32
+ROI Instruction Fetches: 23975
+ROI Total Memory Tx:     27367
+ROI Custom INT4 / INT8:  512 / 0
+ROI Stack Loads/Stores:  512 / 256
+Checksum:                -6992
+Oracle Status:           0xc0dec0de
+Wrote event metrics to /mnt/d/vlsipak/research_paces_p0_rigorous/p03c_reuse_sweep/events_conv1_int4_r2_full.csv
+tb_p03c_pipeline.v:305: $finish called at 4928506000 (1ps)

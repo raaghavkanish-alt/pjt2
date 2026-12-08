@@ -1,0 +1,2606 @@
+{
+  "layer_sensitivity": [
+    {
+      "ablation": "Conv2 -> INT2",
+      "policy": {
+        "conv1": 8,
+        "conv2": 2,
+        "conv3": 8,
+        "fc": 8
+      },
+      "cal_acc": 58.51,
+      "delta_pct": -38.59
+    },
+    {
+      "ablation": "Conv1 -> INT2",
+      "policy": {
+        "conv1": 2,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 8
+      },
+      "cal_acc": 58.92,
+      "delta_pct": -38.17
+    },
+    {
+      "ablation": "Conv3 -> INT2",
+      "policy": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 2,
+        "fc": 8
+      },
+      "cal_acc": 59.34,
+      "delta_pct": -37.76
+    },
+    {
+      "ablation": "FC    -> INT2",
+      "policy": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 2
+      },
+      "cal_acc": 70.54,
+      "delta_pct": -26.56
+    },
+    {
+      "ablation": "Conv1 -> INT4",
+      "policy": {
+        "conv1": 4,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 8
+      },
+      "cal_acc": 90.04,
+      "delta_pct": -7.05
+    },
+    {
+      "ablation": "Conv3 -> INT4",
+      "policy": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 4,
+        "fc": 8
+      },
+      "cal_acc": 90.04,
+      "delta_pct": -7.05
+    },
+    {
+      "ablation": "Conv2 -> INT4",
+      "policy": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 8,
+        "fc": 8
+      },
+      "cal_acc": 95.44,
+      "delta_pct": -1.66
+    },
+    {
+      "ablation": "FC    -> INT4",
+      "policy": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 4
+      },
+      "cal_acc": 97.51,
+      "delta_pct": 0.41
+    }
+  ],
+  "all_81_policies": [
+    {
+      "name": "P_8_8_8_8",
+      "config": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 8
+      },
+      "cal_acc": 97.1,
+      "weights_bytes": 15616,
+      "total_sram_bytes": 20736,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 3303775,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 131008,
+      "logic_energy_uj": 21.474537499999997,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.6376,
+      "total_energy_uj": 23.1895875,
+      "bops": 31473664
+    },
+    {
+      "name": "P_8_8_8_4",
+      "config": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 4
+      },
+      "cal_acc": 97.51,
+      "weights_bytes": 15488,
+      "total_sram_bytes": 20608,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 3302819,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 130976,
+      "logic_energy_uj": 21.468323499999997,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.6372,
+      "total_energy_uj": 23.182973499999996,
+      "bops": 31465472
+    },
+    {
+      "name": "P_8_8_8_2",
+      "config": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 2
+      },
+      "cal_acc": 70.54,
+      "weights_bytes": 15424,
+      "total_sram_bytes": 20544,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 3303082,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 130960,
+      "logic_energy_uj": 21.470033,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.637,
+      "total_energy_uj": 23.184483,
+      "bops": 31461376
+    },
+    {
+      "name": "P_8_8_4_8",
+      "config": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 4,
+        "fc": 8
+      },
+      "cal_acc": 90.04,
+      "weights_bytes": 12544,
+      "total_sram_bytes": 17664,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 3077508,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 118720,
+      "logic_energy_uj": 20.003802,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.4840000000000002,
+      "total_energy_uj": 21.565252,
+      "bops": 28319744
+    },
+    {
+      "name": "P_8_8_4_4",
+      "config": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 4,
+        "fc": 4
+      },
+      "cal_acc": 93.36,
+      "weights_bytes": 12416,
+      "total_sram_bytes": 17536,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 3076552,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 118688,
+      "logic_energy_uj": 19.997588,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.4836,
+      "total_energy_uj": 21.558638000000002,
+      "bops": 28315648
+    },
+    {
+      "name": "P_8_8_4_2",
+      "config": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 4,
+        "fc": 2
+      },
+      "cal_acc": 65.56,
+      "weights_bytes": 12352,
+      "total_sram_bytes": 17472,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 3076815,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 118672,
+      "logic_energy_uj": 19.9992975,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.4834,
+      "total_energy_uj": 21.5601475,
+      "bops": 28313600
+    },
+    {
+      "name": "P_8_8_2_8",
+      "config": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 2,
+        "fc": 8
+      },
+      "cal_acc": 59.34,
+      "weights_bytes": 11008,
+      "total_sram_bytes": 16128,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2981935,
+      "sram_reads": 58476,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 19.3825775,
+      "sram_energy_uj": 0.09704499999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 19.5804225,
+      "bops": 26742784
+    },
+    {
+      "name": "P_8_8_2_4",
+      "config": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 2,
+        "fc": 4
+      },
+      "cal_acc": 59.34,
+      "weights_bytes": 10880,
+      "total_sram_bytes": 16000,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2980979,
+      "sram_reads": 58472,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 19.3763635,
+      "sram_energy_uj": 0.09704,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 19.5742035,
+      "bops": 26740736
+    },
+    {
+      "name": "P_8_8_2_2",
+      "config": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 2,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 10816,
+      "total_sram_bytes": 15936,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2981242,
+      "sram_reads": 58469,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 19.378073,
+      "sram_energy_uj": 0.09703624999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 19.57590925,
+      "bops": 26739712
+    },
+    {
+      "name": "P_8_4_8_8",
+      "config": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 8,
+        "fc": 8
+      },
+      "cal_acc": 95.44,
+      "weights_bytes": 11520,
+      "total_sram_bytes": 16640,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 2669087,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 98240,
+      "logic_energy_uj": 17.349065500000002,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.2280000000000002,
+      "total_energy_uj": 18.654515500000002,
+      "bops": 19939328
+    },
+    {
+      "name": "P_8_4_8_4",
+      "config": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 8,
+        "fc": 4
+      },
+      "cal_acc": 95.02,
+      "weights_bytes": 11392,
+      "total_sram_bytes": 16512,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 2668131,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 98208,
+      "logic_energy_uj": 17.342851500000002,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.2276,
+      "total_energy_uj": 18.647901500000003,
+      "bops": 19931136
+    },
+    {
+      "name": "P_8_4_8_2",
+      "config": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 8,
+        "fc": 2
+      },
+      "cal_acc": 65.98,
+      "weights_bytes": 11328,
+      "total_sram_bytes": 16448,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 2668394,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 98192,
+      "logic_energy_uj": 17.344561,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.2274,
+      "total_energy_uj": 18.649411,
+      "bops": 19927040
+    },
+    {
+      "name": "P_8_4_4_8",
+      "config": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 8
+      },
+      "cal_acc": 89.63,
+      "weights_bytes": 8448,
+      "total_sram_bytes": 13568,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2442820,
+      "sram_reads": 54483,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.878329999999998,
+      "sram_energy_uj": 0.09205374999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 16.07118375,
+      "bops": 18358272
+    },
+    {
+      "name": "P_8_4_4_4",
+      "config": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "cal_acc": 91.7,
+      "weights_bytes": 8320,
+      "total_sram_bytes": 13440,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2441864,
+      "sram_reads": 54478,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.872116,
+      "sram_energy_uj": 0.09204749999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 16.0649635,
+      "bops": 18354176
+    },
+    {
+      "name": "P_8_4_4_2",
+      "config": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 2
+      },
+      "cal_acc": 62.66,
+      "weights_bytes": 8256,
+      "total_sram_bytes": 13376,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2442127,
+      "sram_reads": 54476,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.8738255,
+      "sram_energy_uj": 0.09204499999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 16.066670500000004,
+      "bops": 18352128
+    },
+    {
+      "name": "P_8_4_2_8",
+      "config": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 2,
+        "fc": 8
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 6912,
+      "total_sram_bytes": 12032,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2347247,
+      "sram_reads": 53561,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.2571055,
+      "sram_energy_uj": 0.09090124999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.448806750000001,
+      "bops": 17567744
+    },
+    {
+      "name": "P_8_4_2_4",
+      "config": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 2,
+        "fc": 4
+      },
+      "cal_acc": 58.92,
+      "weights_bytes": 6784,
+      "total_sram_bytes": 11904,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2346291,
+      "sram_reads": 53556,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.2508915,
+      "sram_energy_uj": 0.09089499999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.442586499999999,
+      "bops": 17565696
+    },
+    {
+      "name": "P_8_4_2_2",
+      "config": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 2,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 6720,
+      "total_sram_bytes": 11840,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2346554,
+      "sram_reads": 53554,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.252601,
+      "sram_energy_uj": 0.09089249999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.444293499999999,
+      "bops": 17564672
+    },
+    {
+      "name": "P_8_2_8_8",
+      "config": {
+        "conv1": 8,
+        "conv2": 2,
+        "conv3": 8,
+        "fc": 8
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 9472,
+      "total_sram_bytes": 14592,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2343807,
+      "sram_reads": 53868,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.2347455,
+      "sram_energy_uj": 0.091285,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.426830500000003,
+      "bops": 14172160
+    },
+    {
+      "name": "P_8_2_8_4",
+      "config": {
+        "conv1": 8,
+        "conv2": 2,
+        "conv3": 8,
+        "fc": 4
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 9344,
+      "total_sram_bytes": 14464,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2342851,
+      "sram_reads": 53864,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.228531499999999,
+      "sram_energy_uj": 0.09128,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.420611500000001,
+      "bops": 14163968
+    },
+    {
+      "name": "P_8_2_8_2",
+      "config": {
+        "conv1": 8,
+        "conv2": 2,
+        "conv3": 8,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 9280,
+      "total_sram_bytes": 14400,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2343114,
+      "sram_reads": 53861,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.230241,
+      "sram_energy_uj": 0.09127625,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.422317249999999,
+      "bops": 14159872
+    },
+    {
+      "name": "P_8_2_4_8",
+      "config": {
+        "conv1": 8,
+        "conv2": 2,
+        "conv3": 4,
+        "fc": 8
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 6400,
+      "total_sram_bytes": 11520,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2117540,
+      "sram_reads": 52025,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.764009999999999,
+      "sram_energy_uj": 0.08898124999999998,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.953791250000002,
+      "bops": 13377536
+    },
+    {
+      "name": "P_8_2_4_4",
+      "config": {
+        "conv1": 8,
+        "conv2": 2,
+        "conv3": 4,
+        "fc": 4
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 6272,
+      "total_sram_bytes": 11392,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2116584,
+      "sram_reads": 52020,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.757795999999999,
+      "sram_energy_uj": 0.088975,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.947571,
+      "bops": 13373440
+    },
+    {
+      "name": "P_8_2_4_2",
+      "config": {
+        "conv1": 8,
+        "conv2": 2,
+        "conv3": 4,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 6208,
+      "total_sram_bytes": 11328,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2116847,
+      "sram_reads": 52018,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.759505500000001,
+      "sram_energy_uj": 0.0889725,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.949278000000001,
+      "bops": 13371392
+    },
+    {
+      "name": "P_8_2_2_8",
+      "config": {
+        "conv1": 8,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 8
+      },
+      "cal_acc": 63.9,
+      "weights_bytes": 4864,
+      "total_sram_bytes": 9984,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2021967,
+      "sram_reads": 51104,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.1427855,
+      "sram_energy_uj": 0.08783,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.331415500000002,
+      "bops": 12980224
+    },
+    {
+      "name": "P_8_2_2_4",
+      "config": {
+        "conv1": 8,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 4
+      },
+      "cal_acc": 64.32,
+      "weights_bytes": 4736,
+      "total_sram_bytes": 9856,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2021011,
+      "sram_reads": 51099,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.136571499999999,
+      "sram_energy_uj": 0.08782375,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.32519525,
+      "bops": 12978176
+    },
+    {
+      "name": "P_8_2_2_2",
+      "config": {
+        "conv1": 8,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 2
+      },
+      "cal_acc": 58.92,
+      "weights_bytes": 4672,
+      "total_sram_bytes": 9792,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2021274,
+      "sram_reads": 51096,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.138281,
+      "sram_energy_uj": 0.08781999999999998,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.326901000000001,
+      "bops": 12977152
+    },
+    {
+      "name": "P_4_8_8_8",
+      "config": {
+        "conv1": 4,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 8
+      },
+      "cal_acc": 90.04,
+      "weights_bytes": 15104,
+      "total_sram_bytes": 20224,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 3239345,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 114624,
+      "logic_energy_uj": 21.055742499999997,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.4328,
+      "total_energy_uj": 22.5659925,
+      "bops": 18890752
+    },
+    {
+      "name": "P_4_8_8_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 4
+      },
+      "cal_acc": 87.55,
+      "weights_bytes": 14976,
+      "total_sram_bytes": 20096,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 3238389,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 114592,
+      "logic_energy_uj": 21.049528499999997,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.4324000000000001,
+      "total_energy_uj": 22.559378499999998,
+      "bops": 18882560
+    },
+    {
+      "name": "P_4_8_8_2",
+      "config": {
+        "conv1": 4,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 2
+      },
+      "cal_acc": 70.95,
+      "weights_bytes": 14912,
+      "total_sram_bytes": 20032,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 3238652,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 114576,
+      "logic_energy_uj": 21.051238,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.4322,
+      "total_energy_uj": 22.560888,
+      "bops": 18878464
+    },
+    {
+      "name": "P_4_8_4_8",
+      "config": {
+        "conv1": 4,
+        "conv2": 8,
+        "conv3": 4,
+        "fc": 8
+      },
+      "cal_acc": 87.97,
+      "weights_bytes": 12032,
+      "total_sram_bytes": 17152,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 3013078,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 102336,
+      "logic_energy_uj": 19.585006999999997,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.2792,
+      "total_energy_uj": 20.941657,
+      "bops": 15736832
+    },
+    {
+      "name": "P_4_8_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 8,
+        "conv3": 4,
+        "fc": 4
+      },
+      "cal_acc": 87.14,
+      "weights_bytes": 11904,
+      "total_sram_bytes": 17024,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 3012122,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 102304,
+      "logic_energy_uj": 19.578793,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.2788000000000002,
+      "total_energy_uj": 20.935043,
+      "bops": 15732736
+    },
+    {
+      "name": "P_4_8_4_2",
+      "config": {
+        "conv1": 4,
+        "conv2": 8,
+        "conv3": 4,
+        "fc": 2
+      },
+      "cal_acc": 65.15,
+      "weights_bytes": 11840,
+      "total_sram_bytes": 16960,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 3012385,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 102288,
+      "logic_energy_uj": 19.5805025,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.2786000000000002,
+      "total_energy_uj": 20.9365525,
+      "bops": 15730688
+    },
+    {
+      "name": "P_4_8_2_8",
+      "config": {
+        "conv1": 4,
+        "conv2": 8,
+        "conv3": 2,
+        "fc": 8
+      },
+      "cal_acc": 59.75,
+      "weights_bytes": 10496,
+      "total_sram_bytes": 15616,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2917505,
+      "sram_reads": 56019,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 18.963782499999997,
+      "sram_energy_uj": 0.09397375,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 19.15855625,
+      "bops": 14159872
+    },
+    {
+      "name": "P_4_8_2_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 8,
+        "conv3": 2,
+        "fc": 4
+      },
+      "cal_acc": 60.17,
+      "weights_bytes": 10368,
+      "total_sram_bytes": 15488,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2916549,
+      "sram_reads": 56014,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 18.9575685,
+      "sram_energy_uj": 0.0939675,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 19.152336000000002,
+      "bops": 14157824
+    },
+    {
+      "name": "P_4_8_2_2",
+      "config": {
+        "conv1": 4,
+        "conv2": 8,
+        "conv3": 2,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 10304,
+      "total_sram_bytes": 15424,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2916812,
+      "sram_reads": 56012,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 18.959278,
+      "sram_energy_uj": 0.09396499999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 19.154043,
+      "bops": 14156800
+    },
+    {
+      "name": "P_4_4_8_8",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 8,
+        "fc": 8
+      },
+      "cal_acc": 86.72,
+      "weights_bytes": 11008,
+      "total_sram_bytes": 16128,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2604657,
+      "sram_reads": 53868,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 16.9302705,
+      "sram_energy_uj": 0.091285,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 17.122355499999998,
+      "bops": 11550720
+    },
+    {
+      "name": "P_4_4_8_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 8,
+        "fc": 4
+      },
+      "cal_acc": 86.31,
+      "weights_bytes": 10880,
+      "total_sram_bytes": 16000,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2603701,
+      "sram_reads": 53864,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 16.924056499999995,
+      "sram_energy_uj": 0.09128,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 17.116136499999996,
+      "bops": 11542528
+    },
+    {
+      "name": "P_4_4_8_2",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 8,
+        "fc": 2
+      },
+      "cal_acc": 66.39,
+      "weights_bytes": 10816,
+      "total_sram_bytes": 15936,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2603964,
+      "sram_reads": 53861,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 16.925766,
+      "sram_energy_uj": 0.09127625,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 17.117842250000002,
+      "bops": 11538432
+    },
+    {
+      "name": "P_4_4_4_8",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 8
+      },
+      "cal_acc": 89.21,
+      "weights_bytes": 7936,
+      "total_sram_bytes": 13056,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2378390,
+      "sram_reads": 52025,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.459534999999999,
+      "sram_energy_uj": 0.08898124999999998,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.649316249999998,
+      "bops": 9969664
+    },
+    {
+      "name": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "cal_acc": 89.63,
+      "weights_bytes": 7808,
+      "total_sram_bytes": 12928,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2377434,
+      "sram_reads": 52020,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.453321,
+      "sram_energy_uj": 0.088975,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.643096000000002,
+      "bops": 9965568
+    },
+    {
+      "name": "P_4_4_4_2",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 2
+      },
+      "cal_acc": 63.49,
+      "weights_bytes": 7744,
+      "total_sram_bytes": 12864,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2377697,
+      "sram_reads": 52018,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.455030500000001,
+      "sram_energy_uj": 0.0889725,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.644803000000001,
+      "bops": 9963520
+    },
+    {
+      "name": "P_4_4_2_8",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 2,
+        "fc": 8
+      },
+      "cal_acc": 60.17,
+      "weights_bytes": 6400,
+      "total_sram_bytes": 11520,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2282817,
+      "sram_reads": 51104,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 14.8383105,
+      "sram_energy_uj": 0.08783,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.0269405,
+      "bops": 9179136
+    },
+    {
+      "name": "P_4_4_2_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 2,
+        "fc": 4
+      },
+      "cal_acc": 61.0,
+      "weights_bytes": 6272,
+      "total_sram_bytes": 11392,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2281861,
+      "sram_reads": 51099,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 14.832096499999999,
+      "sram_energy_uj": 0.08782375,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.020720249999998,
+      "bops": 9177088
+    },
+    {
+      "name": "P_4_4_2_2",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 2,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 6208,
+      "total_sram_bytes": 11328,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2282124,
+      "sram_reads": 51096,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 14.833805999999997,
+      "sram_energy_uj": 0.08781999999999998,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.022426,
+      "bops": 9176064
+    },
+    {
+      "name": "P_4_2_8_8",
+      "config": {
+        "conv1": 4,
+        "conv2": 2,
+        "conv3": 8,
+        "fc": 8
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 8960,
+      "total_sram_bytes": 14080,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2279377,
+      "sram_reads": 51411,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 14.8159505,
+      "sram_energy_uj": 0.08821375,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.00496425,
+      "bops": 7880704
+    },
+    {
+      "name": "P_4_2_8_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 2,
+        "conv3": 8,
+        "fc": 4
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 8832,
+      "total_sram_bytes": 13952,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2278421,
+      "sram_reads": 51406,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 14.809736499999998,
+      "sram_energy_uj": 0.0882075,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 14.998744,
+      "bops": 7872512
+    },
+    {
+      "name": "P_4_2_8_2",
+      "config": {
+        "conv1": 4,
+        "conv2": 2,
+        "conv3": 8,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 8768,
+      "total_sram_bytes": 13888,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2278684,
+      "sram_reads": 51404,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 14.811446,
+      "sram_energy_uj": 0.08820499999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.000451,
+      "bops": 7868416
+    },
+    {
+      "name": "P_4_2_4_8",
+      "config": {
+        "conv1": 4,
+        "conv2": 2,
+        "conv3": 4,
+        "fc": 8
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 5888,
+      "total_sram_bytes": 11008,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2053110,
+      "sram_reads": 49568,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.345215,
+      "sram_energy_uj": 0.08590999999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.531925,
+      "bops": 7086080
+    },
+    {
+      "name": "P_4_2_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 2,
+        "conv3": 4,
+        "fc": 4
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 5760,
+      "total_sram_bytes": 10880,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2052154,
+      "sram_reads": 49563,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.339001,
+      "sram_energy_uj": 0.08590374999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.525704750000001,
+      "bops": 7081984
+    },
+    {
+      "name": "P_4_2_4_2",
+      "config": {
+        "conv1": 4,
+        "conv2": 2,
+        "conv3": 4,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 5696,
+      "total_sram_bytes": 10816,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2052417,
+      "sram_reads": 49560,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.3407105,
+      "sram_energy_uj": 0.08589999999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.5274105,
+      "bops": 7079936
+    },
+    {
+      "name": "P_4_2_2_8",
+      "config": {
+        "conv1": 4,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 8
+      },
+      "cal_acc": 59.75,
+      "weights_bytes": 4352,
+      "total_sram_bytes": 9472,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1957537,
+      "sram_reads": 48646,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 12.723990500000001,
+      "sram_energy_uj": 0.0847575,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 12.909548000000003,
+      "bops": 6688768
+    },
+    {
+      "name": "P_4_2_2_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 4
+      },
+      "cal_acc": 60.17,
+      "weights_bytes": 4224,
+      "total_sram_bytes": 9344,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1956581,
+      "sram_reads": 48641,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 12.7177765,
+      "sram_energy_uj": 0.08475125,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 12.903327749999999,
+      "bops": 6686720
+    },
+    {
+      "name": "P_4_2_2_2",
+      "config": {
+        "conv1": 4,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 4160,
+      "total_sram_bytes": 9280,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1956844,
+      "sram_reads": 48639,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 12.719486,
+      "sram_energy_uj": 0.08474875,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 12.905034749999999,
+      "bops": 6685696
+    },
+    {
+      "name": "P_2_8_8_8",
+      "config": {
+        "conv1": 2,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 8
+      },
+      "cal_acc": 58.92,
+      "weights_bytes": 14848,
+      "total_sram_bytes": 19968,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 2959074,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 106432,
+      "logic_energy_uj": 19.233981,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.3304,
+      "total_energy_uj": 20.641831,
+      "bops": 12599296
+    },
+    {
+      "name": "P_2_8_8_4",
+      "config": {
+        "conv1": 2,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 4
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 14720,
+      "total_sram_bytes": 19840,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 2958118,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 106400,
+      "logic_energy_uj": 19.227767,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.33,
+      "total_energy_uj": 20.635216999999997,
+      "bops": 12591104
+    },
+    {
+      "name": "P_2_8_8_2",
+      "config": {
+        "conv1": 2,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 14656,
+      "total_sram_bytes": 19776,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 2958381,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 106384,
+      "logic_energy_uj": 19.2294765,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.3297999999999999,
+      "total_energy_uj": 20.6367265,
+      "bops": 12587008
+    },
+    {
+      "name": "P_2_8_4_8",
+      "config": {
+        "conv1": 2,
+        "conv2": 8,
+        "conv3": 4,
+        "fc": 8
+      },
+      "cal_acc": 58.92,
+      "weights_bytes": 11776,
+      "total_sram_bytes": 16896,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 2732807,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 94144,
+      "logic_energy_uj": 17.763245499999996,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.1768,
+      "total_energy_uj": 19.017495499999995,
+      "bops": 9445376
+    },
+    {
+      "name": "P_2_8_4_4",
+      "config": {
+        "conv1": 2,
+        "conv2": 8,
+        "conv3": 4,
+        "fc": 4
+      },
+      "cal_acc": 58.92,
+      "weights_bytes": 11648,
+      "total_sram_bytes": 16768,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 2731851,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 94112,
+      "logic_energy_uj": 17.7570315,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.1764000000000001,
+      "total_energy_uj": 19.0108815,
+      "bops": 9441280
+    },
+    {
+      "name": "P_2_8_4_2",
+      "config": {
+        "conv1": 2,
+        "conv2": 8,
+        "conv3": 4,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 11584,
+      "total_sram_bytes": 16704,
+      "fits_16k_sram": false,
+      "placement": "Flash-Resident Weights",
+      "cycles": 2732114,
+      "sram_reads": 42800,
+      "sram_writes": 19160,
+      "flash_dreads": 94096,
+      "logic_energy_uj": 17.758740999999997,
+      "sram_energy_uj": 0.07744999999999999,
+      "flash_energy_uj": 1.1762000000000001,
+      "total_energy_uj": 19.012391,
+      "bops": 9439232
+    },
+    {
+      "name": "P_2_8_2_8",
+      "config": {
+        "conv1": 2,
+        "conv2": 8,
+        "conv3": 2,
+        "fc": 8
+      },
+      "cal_acc": 58.92,
+      "weights_bytes": 10240,
+      "total_sram_bytes": 15360,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2637234,
+      "sram_reads": 54790,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 17.142021,
+      "sram_energy_uj": 0.09243749999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 17.3352585,
+      "bops": 7868416
+    },
+    {
+      "name": "P_2_8_2_4",
+      "config": {
+        "conv1": 2,
+        "conv2": 8,
+        "conv3": 2,
+        "fc": 4
+      },
+      "cal_acc": 58.92,
+      "weights_bytes": 10112,
+      "total_sram_bytes": 15232,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2636278,
+      "sram_reads": 54785,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 17.135807,
+      "sram_energy_uj": 0.09243124999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 17.32903825,
+      "bops": 7866368
+    },
+    {
+      "name": "P_2_8_2_2",
+      "config": {
+        "conv1": 2,
+        "conv2": 8,
+        "conv3": 2,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 10048,
+      "total_sram_bytes": 15168,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2636541,
+      "sram_reads": 54783,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 17.137516499999997,
+      "sram_energy_uj": 0.09242874999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 17.33074525,
+      "bops": 7865344
+    },
+    {
+      "name": "P_2_4_8_8",
+      "config": {
+        "conv1": 2,
+        "conv2": 4,
+        "conv3": 8,
+        "fc": 8
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 10752,
+      "total_sram_bytes": 15872,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2324386,
+      "sram_reads": 52640,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.108509000000002,
+      "sram_energy_uj": 0.08975,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.299059000000002,
+      "bops": 7356416
+    },
+    {
+      "name": "P_2_4_8_4",
+      "config": {
+        "conv1": 2,
+        "conv2": 4,
+        "conv3": 8,
+        "fc": 4
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 10624,
+      "total_sram_bytes": 15744,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2323430,
+      "sram_reads": 52635,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.102295,
+      "sram_energy_uj": 0.08974375,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.292838749999998,
+      "bops": 7348224
+    },
+    {
+      "name": "P_2_4_8_2",
+      "config": {
+        "conv1": 2,
+        "conv2": 4,
+        "conv3": 8,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 10560,
+      "total_sram_bytes": 15680,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2323693,
+      "sram_reads": 52632,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.104004499999999,
+      "sram_energy_uj": 0.08974,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.294544499999999,
+      "bops": 7344128
+    },
+    {
+      "name": "P_2_4_4_8",
+      "config": {
+        "conv1": 2,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 8
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 7680,
+      "total_sram_bytes": 12800,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2098119,
+      "sram_reads": 50796,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.6377735,
+      "sram_energy_uj": 0.087445,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.8260185,
+      "bops": 5775360
+    },
+    {
+      "name": "P_2_4_4_4",
+      "config": {
+        "conv1": 2,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 7552,
+      "total_sram_bytes": 12672,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2097163,
+      "sram_reads": 50792,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.631559500000002,
+      "sram_energy_uj": 0.08743999999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.819799500000002,
+      "bops": 5771264
+    },
+    {
+      "name": "P_2_4_4_2",
+      "config": {
+        "conv1": 2,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 7488,
+      "total_sram_bytes": 12608,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2097426,
+      "sram_reads": 50789,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.633269,
+      "sram_energy_uj": 0.08743625,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.821505250000001,
+      "bops": 5769216
+    },
+    {
+      "name": "P_2_4_2_8",
+      "config": {
+        "conv1": 2,
+        "conv2": 4,
+        "conv3": 2,
+        "fc": 8
+      },
+      "cal_acc": 59.34,
+      "weights_bytes": 6144,
+      "total_sram_bytes": 11264,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2002546,
+      "sram_reads": 49875,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.016549000000001,
+      "sram_energy_uj": 0.08629375,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.203642750000002,
+      "bops": 4984832
+    },
+    {
+      "name": "P_2_4_2_4",
+      "config": {
+        "conv1": 2,
+        "conv2": 4,
+        "conv3": 2,
+        "fc": 4
+      },
+      "cal_acc": 59.34,
+      "weights_bytes": 6016,
+      "total_sram_bytes": 11136,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2001590,
+      "sram_reads": 49870,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.010335,
+      "sram_energy_uj": 0.0862875,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.1974225,
+      "bops": 4982784
+    },
+    {
+      "name": "P_2_4_2_2",
+      "config": {
+        "conv1": 2,
+        "conv2": 4,
+        "conv3": 2,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 5952,
+      "total_sram_bytes": 11072,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2001853,
+      "sram_reads": 49868,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.012044499999998,
+      "sram_energy_uj": 0.086285,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.1991295,
+      "bops": 4981760
+    },
+    {
+      "name": "P_2_2_8_8",
+      "config": {
+        "conv1": 2,
+        "conv2": 2,
+        "conv3": 8,
+        "fc": 8
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 8704,
+      "total_sram_bytes": 13824,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1999106,
+      "sram_reads": 50182,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 12.994189,
+      "sram_energy_uj": 0.08667749999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.1816665,
+      "bops": 4734976
+    },
+    {
+      "name": "P_2_2_8_4",
+      "config": {
+        "conv1": 2,
+        "conv2": 2,
+        "conv3": 8,
+        "fc": 4
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 8576,
+      "total_sram_bytes": 13696,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1998150,
+      "sram_reads": 50177,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 12.987974999999999,
+      "sram_energy_uj": 0.08667124999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.175446249999998,
+      "bops": 4726784
+    },
+    {
+      "name": "P_2_2_8_2",
+      "config": {
+        "conv1": 2,
+        "conv2": 2,
+        "conv3": 8,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 8512,
+      "total_sram_bytes": 13632,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1998413,
+      "sram_reads": 50175,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 12.9896845,
+      "sram_energy_uj": 0.08666875,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.17715325,
+      "bops": 4722688
+    },
+    {
+      "name": "P_2_2_4_8",
+      "config": {
+        "conv1": 2,
+        "conv2": 2,
+        "conv3": 4,
+        "fc": 8
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 5632,
+      "total_sram_bytes": 10752,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1772839,
+      "sram_reads": 48339,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 11.5234535,
+      "sram_energy_uj": 0.08437375,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 11.708627250000001,
+      "bops": 3940352
+    },
+    {
+      "name": "P_2_2_4_4",
+      "config": {
+        "conv1": 2,
+        "conv2": 2,
+        "conv3": 4,
+        "fc": 4
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 5504,
+      "total_sram_bytes": 10624,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1771883,
+      "sram_reads": 48334,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 11.5172395,
+      "sram_energy_uj": 0.08436749999999998,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 11.702407000000001,
+      "bops": 3936256
+    },
+    {
+      "name": "P_2_2_4_2",
+      "config": {
+        "conv1": 2,
+        "conv2": 2,
+        "conv3": 4,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 5440,
+      "total_sram_bytes": 10560,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1772146,
+      "sram_reads": 48332,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 11.518949,
+      "sram_energy_uj": 0.084365,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 11.704114,
+      "bops": 3934208
+    },
+    {
+      "name": "P_2_2_2_8",
+      "config": {
+        "conv1": 2,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 8
+      },
+      "cal_acc": 58.92,
+      "weights_bytes": 4096,
+      "total_sram_bytes": 9216,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1677266,
+      "sram_reads": 47417,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 10.902229000000002,
+      "sram_energy_uj": 0.08322125,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 11.08625025,
+      "bops": 3543040
+    },
+    {
+      "name": "P_2_2_2_4",
+      "config": {
+        "conv1": 2,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 4
+      },
+      "cal_acc": 58.92,
+      "weights_bytes": 3968,
+      "total_sram_bytes": 9088,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1676310,
+      "sram_reads": 47412,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 10.896015,
+      "sram_energy_uj": 0.083215,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 11.08003,
+      "bops": 3540992
+    },
+    {
+      "name": "P_2_2_2_2",
+      "config": {
+        "conv1": 2,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 2
+      },
+      "cal_acc": 58.51,
+      "weights_bytes": 3904,
+      "total_sram_bytes": 9024,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1676573,
+      "sram_reads": 47410,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 10.897724499999999,
+      "sram_energy_uj": 0.0832125,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 11.081737,
+      "bops": 3539968
+    }
+  ],
+  "pareto_candidates": [
+    {
+      "name": "P_2_2_2_4",
+      "config": {
+        "conv1": 2,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 4
+      },
+      "cal_acc": 58.92,
+      "weights_bytes": 3968,
+      "total_sram_bytes": 9088,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1676310,
+      "sram_reads": 47412,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 10.896015,
+      "sram_energy_uj": 0.083215,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 11.08003,
+      "bops": 3540992
+    },
+    {
+      "name": "P_4_2_2_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 4
+      },
+      "cal_acc": 60.17,
+      "weights_bytes": 4224,
+      "total_sram_bytes": 9344,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 1956581,
+      "sram_reads": 48641,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 12.7177765,
+      "sram_energy_uj": 0.08475125,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 12.903327749999999,
+      "bops": 6686720
+    },
+    {
+      "name": "P_8_2_2_4",
+      "config": {
+        "conv1": 8,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 4
+      },
+      "cal_acc": 64.32,
+      "weights_bytes": 4736,
+      "total_sram_bytes": 9856,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2021011,
+      "sram_reads": 51099,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 13.136571499999999,
+      "sram_energy_uj": 0.08782375,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 13.32519525,
+      "bops": 12978176
+    },
+    {
+      "name": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "cal_acc": 89.63,
+      "weights_bytes": 7808,
+      "total_sram_bytes": 12928,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2377434,
+      "sram_reads": 52020,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.453321,
+      "sram_energy_uj": 0.088975,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 15.643096000000002,
+      "bops": 9965568
+    },
+    {
+      "name": "P_8_4_4_4",
+      "config": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "cal_acc": 91.7,
+      "weights_bytes": 8320,
+      "total_sram_bytes": 13440,
+      "fits_16k_sram": true,
+      "placement": "SRAM-Resident",
+      "cycles": 2441864,
+      "sram_reads": 54478,
+      "sram_writes": 19160,
+      "flash_dreads": 8064,
+      "logic_energy_uj": 15.872116,
+      "sram_energy_uj": 0.09204749999999999,
+      "flash_energy_uj": 0.1008,
+      "total_energy_uj": 16.0649635,
+      "bops": 18354176
+    }
+  ],
+  "locked_candidate_evaluation": [
+    {
+      "name": "PACES Mixed-1 (8/4/4/8)",
+      "policy": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 8
+      },
+      "sram_bytes": 13568,
+      "fits_16k_sram": true,
+      "in_dist_acc": 88.57,
+      "in_dist_ci95": [
+        85.31,
+        91.23
+      ],
+      "macro_f1": 0.802,
+      "macro_prec": 0.8756,
+      "macro_rec": 0.7972,
+      "confusion_matrix": [
+        [
+          282,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          69,
+          0,
+          0
+        ],
+        [
+          3,
+          25,
+          39,
+          2
+        ],
+        [
+          0,
+          24,
+          1,
+          44
+        ]
+      ],
+      "ood_0hp_acc": 77.61,
+      "total_energy_uj": 16.07118375,
+      "cycles": 2442820
+    },
+    {
+      "name": "Uniform INT8 (Flash Baseline)",
+      "policy": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 8
+      },
+      "sram_bytes": 20736,
+      "fits_16k_sram": false,
+      "in_dist_acc": 97.76,
+      "in_dist_ci95": [
+        96.33,
+        98.98
+      ],
+      "macro_f1": 0.9594,
+      "macro_prec": 0.9638,
+      "macro_rec": 0.9601,
+      "confusion_matrix": [
+        [
+          282,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          70,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          58,
+          8
+        ],
+        [
+          0,
+          0,
+          0,
+          69
+        ]
+      ],
+      "ood_0hp_acc": 91.08,
+      "total_energy_uj": 23.1895875,
+      "cycles": 3303775
+    },
+    {
+      "name": "Uniform INT4 (SRAM Baseline)",
+      "policy": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "sram_bytes": 12928,
+      "fits_16k_sram": true,
+      "in_dist_acc": 86.12,
+      "in_dist_ci95": [
+        83.06,
+        88.98
+      ],
+      "macro_f1": 0.7608,
+      "macro_prec": 0.8738,
+      "macro_rec": 0.7537,
+      "confusion_matrix": [
+        [
+          282,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          68,
+          0,
+          0
+        ],
+        [
+          25,
+          17,
+          24,
+          3
+        ],
+        [
+          0,
+          21,
+          0,
+          48
+        ]
+      ],
+      "ood_0hp_acc": 75.59,
+      "total_energy_uj": 15.643096000000002,
+      "cycles": 2377434
+    },
+    {
+      "name": "Uniform INT2 (SRAM Collapsed)",
+      "policy": {
+        "conv1": 2,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 2
+      },
+      "sram_bytes": 9024,
+      "fits_16k_sram": true,
+      "in_dist_acc": 57.55,
+      "in_dist_ci95": [
+        53.47,
+        62.04
+      ],
+      "macro_f1": 0.1841,
+      "macro_prec": 0.1457,
+      "macro_rec": 0.25,
+      "confusion_matrix": [
+        [
+          282,
+          0,
+          0,
+          0
+        ],
+        [
+          70,
+          0,
+          0,
+          0
+        ],
+        [
+          69,
+          0,
+          0,
+          0
+        ],
+        [
+          63,
+          4,
+          2,
+          0
+        ]
+      ],
+      "ood_0hp_acc": 40.07,
+      "total_energy_uj": 11.081737,
+      "cycles": 1676573
+    },
+    {
+      "name": "Pareto Minimal Energy (2/2/2/4)",
+      "policy": {
+        "conv1": 2,
+        "conv2": 2,
+        "conv3": 2,
+        "fc": 4
+      },
+      "sram_bytes": 9088,
+      "fits_16k_sram": true,
+      "in_dist_acc": 58.78,
+      "in_dist_ci95": [
+        54.69,
+        63.27
+      ],
+      "macro_f1": 0.226,
+      "macro_prec": 0.3981,
+      "macro_rec": 0.2717,
+      "confusion_matrix": [
+        [
+          282,
+          0,
+          0,
+          0
+        ],
+        [
+          70,
+          0,
+          0,
+          0
+        ],
+        [
+          69,
+          0,
+          0,
+          0
+        ],
+        [
+          55,
+          3,
+          5,
+          6
+        ]
+      ],
+      "ood_0hp_acc": 41.75,
+      "total_energy_uj": 11.08003,
+      "cycles": 1676310
+    },
+    {
+      "name": "Pareto Balanced High-Acc (8/4/8/8)",
+      "policy": {
+        "conv1": 8,
+        "conv2": 4,
+        "conv3": 8,
+        "fc": 8
+      },
+      "sram_bytes": 16640,
+      "fits_16k_sram": false,
+      "in_dist_acc": 94.29,
+      "in_dist_ci95": [
+        92.24,
+        96.33
+      ],
+      "macro_f1": 0.899,
+      "macro_prec": 0.9265,
+      "macro_rec": 0.8986,
+      "confusion_matrix": [
+        [
+          282,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          70,
+          0,
+          0
+        ],
+        [
+          0,
+          21,
+          47,
+          1
+        ],
+        [
+          0,
+          6,
+          0,
+          63
+        ]
+      ],
+      "ood_0hp_acc": 84.01,
+      "total_energy_uj": 18.654515500000002,
+      "cycles": 2669087
+    }
+  ],
+  "selector_regret_audit": [
+    {
+      "target_accuracy": 85.0,
+      "selector": "Oracle Selector",
+      "chosen_policy": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "fits_16k_sram": true,
+      "test_acc": 86.12,
+      "energy_uj": 15.643,
+      "oracle_regret_uj": 0.0,
+      "profiling_runs": 81
+    },
+    {
+      "target_accuracy": 85.0,
+      "selector": "PACES Analytical",
+      "chosen_policy": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "fits_16k_sram": true,
+      "test_acc": 86.12,
+      "energy_uj": 15.643,
+      "oracle_regret_uj": 0.0,
+      "profiling_runs": 1
+    },
+    {
+      "target_accuracy": 85.0,
+      "selector": "BOPs Proxy Selector",
+      "chosen_policy": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "fits_16k_sram": true,
+      "test_acc": 86.12,
+      "energy_uj": 15.643,
+      "oracle_regret_uj": 0.0,
+      "profiling_runs": 0
+    },
+    {
+      "target_accuracy": 85.0,
+      "selector": "Uniform INT4 (Fixed)",
+      "chosen_policy": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "fits_16k_sram": true,
+      "test_acc": 86.12,
+      "energy_uj": 15.643,
+      "oracle_regret_uj": 0.0,
+      "profiling_runs": 0
+    },
+    {
+      "target_accuracy": 85.0,
+      "selector": "Uniform INT8 (Fixed)",
+      "chosen_policy": "P_8_8_8_8",
+      "config": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 8
+      },
+      "fits_16k_sram": false,
+      "test_acc": 97.76,
+      "energy_uj": 23.19,
+      "oracle_regret_uj": 7.546,
+      "profiling_runs": 0
+    },
+    {
+      "target_accuracy": 87.0,
+      "selector": "Oracle Selector",
+      "chosen_policy": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "fits_16k_sram": true,
+      "test_acc": 86.12,
+      "energy_uj": 15.643,
+      "oracle_regret_uj": 0.0,
+      "profiling_runs": 81
+    },
+    {
+      "target_accuracy": 87.0,
+      "selector": "PACES Analytical",
+      "chosen_policy": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "fits_16k_sram": true,
+      "test_acc": 86.12,
+      "energy_uj": 15.643,
+      "oracle_regret_uj": 0.0,
+      "profiling_runs": 1
+    },
+    {
+      "target_accuracy": 87.0,
+      "selector": "BOPs Proxy Selector",
+      "chosen_policy": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "fits_16k_sram": true,
+      "test_acc": 86.12,
+      "energy_uj": 15.643,
+      "oracle_regret_uj": 0.0,
+      "profiling_runs": 0
+    },
+    {
+      "target_accuracy": 87.0,
+      "selector": "Uniform INT4 (Fixed)",
+      "chosen_policy": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "fits_16k_sram": true,
+      "test_acc": 86.12,
+      "energy_uj": 15.643,
+      "oracle_regret_uj": 0.0,
+      "profiling_runs": 0
+    },
+    {
+      "target_accuracy": 87.0,
+      "selector": "Uniform INT8 (Fixed)",
+      "chosen_policy": "P_8_8_8_8",
+      "config": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 8
+      },
+      "fits_16k_sram": false,
+      "test_acc": 97.76,
+      "energy_uj": 23.19,
+      "oracle_regret_uj": 7.546,
+      "profiling_runs": 0
+    },
+    {
+      "target_accuracy": 88.0,
+      "selector": "Oracle Selector",
+      "chosen_policy": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "fits_16k_sram": true,
+      "test_acc": 86.12,
+      "energy_uj": 15.643,
+      "oracle_regret_uj": 0.0,
+      "profiling_runs": 81
+    },
+    {
+      "target_accuracy": 88.0,
+      "selector": "PACES Analytical",
+      "chosen_policy": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "fits_16k_sram": true,
+      "test_acc": 86.12,
+      "energy_uj": 15.643,
+      "oracle_regret_uj": 0.0,
+      "profiling_runs": 1
+    },
+    {
+      "target_accuracy": 88.0,
+      "selector": "BOPs Proxy Selector",
+      "chosen_policy": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "fits_16k_sram": true,
+      "test_acc": 86.12,
+      "energy_uj": 15.643,
+      "oracle_regret_uj": 0.0,
+      "profiling_runs": 0
+    },
+    {
+      "target_accuracy": 88.0,
+      "selector": "Uniform INT4 (Fixed)",
+      "chosen_policy": "P_4_4_4_4",
+      "config": {
+        "conv1": 4,
+        "conv2": 4,
+        "conv3": 4,
+        "fc": 4
+      },
+      "fits_16k_sram": true,
+      "test_acc": 86.12,
+      "energy_uj": 15.643,
+      "oracle_regret_uj": 0.0,
+      "profiling_runs": 0
+    },
+    {
+      "target_accuracy": 88.0,
+      "selector": "Uniform INT8 (Fixed)",
+      "chosen_policy": "P_8_8_8_8",
+      "config": {
+        "conv1": 8,
+        "conv2": 8,
+        "conv3": 8,
+        "fc": 8
+      },
+      "fits_16k_sram": false,
+      "test_acc": 97.76,
+      "energy_uj": 23.19,
+      "oracle_regret_uj": 7.546,
+      "profiling_runs": 0
+    }
+  ]
+}

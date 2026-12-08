@@ -1,0 +1,2 @@
+roi_cycles,total_cycles,roi_insn_fetches,roi_dmem_reads,roi_dmem_writes,roi_rf_reads,roi_rf_writes,roi_custom_int2,roi_custom_int4,roi_custom_int8,roi_stack_loads,roi_stack_stores,all_stack_loads,all_stack_stores,all_insn_fetches,all_dmem_reads,all_dmem_writes
+133364,1157888,35947,5282,438,51332,31139,0,0,1024,930,374,17442,16835,247008,26978,17491

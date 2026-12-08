@@ -1,0 +1,2 @@
+expected_class,pred_class,total_cycles,infer_cycles,conv1_cycles,conv2_cycles,conv3_cycles,gap_fc_cycles,insn_fetches,sram_reads,sram_writes,flash_dreads,stack_loads,stack_stores,custom_int2,custom_int4,custom_int8,stack_watermark_bytes,canary_pass,sram_oob_clean
+0,0,3310743,3301203,994902,1673453,611456,21392,855920,45101,18588,131008,34573,14428,0,0,122944,424,1,1

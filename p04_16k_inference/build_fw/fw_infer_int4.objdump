@@ -1,0 +1,725 @@
+
+build_fw/fw_infer_int4.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .reset_vec:
+
+00000000 <_reset>:
+   0:	0001006f          	jal	zero,10000 <_start>
+
+Disassembly of section .text:
+
+00010000 <_start>:
+   10000:	00004137          	lui	sp,0x4
+   10004:	000042b7          	lui	t0,0x4
+   10008:	a0028293          	addi	t0,t0,-1536 # 3a00 <__bss_end+0xe6c>
+   1000c:	00004337          	lui	t1,0x4
+   10010:	ff830313          	addi	t1,t1,-8 # 3ff8 <__bss_end+0x1464>
+   10014:	a5a5a3b7          	lui	t2,0xa5a5a
+   10018:	5a538393          	addi	t2,t2,1445 # a5a5a5a5 <test_inputs+0xa5a49ab1>
+
+0001001c <init_stack_loop>:
+   1001c:	0072a023          	sw	t2,0(t0)
+   10020:	00428293          	addi	t0,t0,4
+   10024:	fe62cce3          	blt	t0,t1,1001c <init_stack_loop>
+   10028:	000042b7          	lui	t0,0x4
+   1002c:	a0028293          	addi	t0,t0,-1536 # 3a00 <__bss_end+0xe6c>
+   10030:	cafec3b7          	lui	t2,0xcafec
+   10034:	abe38393          	addi	t2,t2,-1346 # cafebabe <test_inputs+0xcafdafca>
+   10038:	0072a023          	sw	t2,0(t0)
+   1003c:	00001097          	auipc	ra,0x1
+   10040:	9fc080e7          	jalr	ra,-1540(ra) # 10a38 <main>
+   10044:	000042b7          	lui	t0,0x4
+   10048:	a0028293          	addi	t0,t0,-1536 # 3a00 <__bss_end+0xe6c>
+   1004c:	0002a303          	lw	t1,0(t0)
+   10050:	cafec3b7          	lui	t2,0xcafec
+   10054:	abe38393          	addi	t2,t2,-1346 # cafebabe <test_inputs+0xcafdafca>
+   10058:	00731463          	bne	t1,t2,10060 <canary_fail>
+
+0001005c <canary_pass>:
+   1005c:	0000006f          	jal	zero,1005c <canary_pass>
+
+00010060 <canary_fail>:
+   10060:	00020e37          	lui	t3,0x20
+   10064:	f24e0e13          	addi	t3,t3,-220 # 1ff24 <test_inputs+0xf430>
+   10068:	deadeeb7          	lui	t4,0xdeade
+   1006c:	eade8e93          	addi	t4,t4,-339 # deaddead <test_inputs+0xdeacd3b9>
+   10070:	01de2023          	sw	t4,0(t3)
+   10074:	0000006f          	jal	zero,10074 <canary_fail+0x14>
+
+00010078 <get_sp>:
+   10078:	00010513          	addi	a0,sp,0 # 4000 <__bss_end+0x146c>
+   1007c:	00008067          	jalr	zero,0(ra)
+
+00010080 <run_inference_single_sample>:
+   10080:	f1010113          	addi	sp,sp,-240
+   10084:	00002eb7          	lui	t4,0x2
+   10088:	000006b7          	lui	a3,0x0
+   1008c:	00000737          	lui	a4,0x0
+   10090:	0f312023          	sw	s3,224(sp)
+   10094:	394e8e93          	addi	t4,t4,916 # 2394 <buf_a>
+   10098:	000019b7          	lui	s3,0x1
+   1009c:	fec00893          	addi	a7,zero,-20
+   100a0:	0e812623          	sw	s0,236(sp)
+   100a4:	0e912423          	sw	s1,232(sp)
+   100a8:	0f212223          	sw	s2,228(sp)
+   100ac:	0d412e23          	sw	s4,220(sp)
+   100b0:	0d512c23          	sw	s5,216(sp)
+   100b4:	0d612a23          	sw	s6,212(sp)
+   100b8:	0d712823          	sw	s7,208(sp)
+   100bc:	0d912423          	sw	s9,200(sp)
+   100c0:	0da12223          	sw	s10,196(sp)
+   100c4:	0db12023          	sw	s11,192(sp)
+   100c8:	00468d13          	addi	s10,a3,4 # 4 <w_conv1>
+   100cc:	20470c93          	addi	s9,a4,516 # 204 <w_fc>
+   100d0:	0d812623          	sw	s8,204(sp)
+   100d4:	00050793          	addi	a5,a0,0
+   100d8:	f0098993          	addi	s3,s3,-256 # f00 <w_conv2+0x6c>
+   100dc:	00000f13          	addi	t5,zero,0
+   100e0:	04010913          	addi	s2,sp,64
+   100e4:	01810d93          	addi	s11,sp,24
+   100e8:	06010b93          	addi	s7,sp,96
+   100ec:	3ff00313          	addi	t1,zero,1023
+   100f0:	000f0b37          	lui	s6,0xf0
+   100f4:	00f00ab7          	lui	s5,0xf00
+   100f8:	0f000a37          	lui	s4,0xf000
+   100fc:	02000293          	addi	t0,zero,32
+   10100:	0ed00493          	addi	s1,zero,237
+   10104:	00700413          	addi	s0,zero,7
+   10108:	00088713          	addi	a4,a7,0
+   1010c:	000e8693          	addi	a3,t4,0
+   10110:	40ed88b3          	sub	a7,s11,a4
+   10114:	ff870e13          	addi	t3,a4,-8
+   10118:	00070813          	addi	a6,a4,0
+   1011c:	00090513          	addi	a0,s2,0
+   10120:	000e0613          	addi	a2,t3,0
+   10124:	00c78fb3          	add	t6,a5,a2
+   10128:	00c88eb3          	add	t4,a7,a2
+   1012c:	00000593          	addi	a1,zero,0
+   10130:	00c36463          	bltu	t1,a2,10138 <run_inference_single_sample+0xb8>
+   10134:	000f8583          	lb	a1,0(t6)
+   10138:	00160613          	addi	a2,a2,1
+   1013c:	00be8023          	sb	a1,0(t4)
+   10140:	fec812e3          	bne	a6,a2,10124 <run_inference_single_sample+0xa4>
+   10144:	01014603          	lbu	a2,16(sp)
+   10148:	01714383          	lbu	t2,23(sp)
+   1014c:	01114f83          	lbu	t6,17(sp)
+   10150:	01314583          	lbu	a1,19(sp)
+   10154:	01214e83          	lbu	t4,18(sp)
+   10158:	00f67613          	andi	a2,a2,15
+   1015c:	01c39393          	slli	t2,t2,0x1c
+   10160:	004f9f93          	slli	t6,t6,0x4
+   10164:	0fffff93          	andi	t6,t6,255
+   10168:	00c59593          	slli	a1,a1,0xc
+   1016c:	00766633          	or	a2,a2,t2
+   10170:	008e9e93          	slli	t4,t4,0x8
+   10174:	01f66633          	or	a2,a2,t6
+   10178:	013efeb3          	and	t4,t4,s3
+   1017c:	01414f83          	lbu	t6,20(sp)
+   10180:	01059593          	slli	a1,a1,0x10
+   10184:	0105d593          	srli	a1,a1,0x10
+   10188:	01d66633          	or	a2,a2,t4
+   1018c:	01514e83          	lbu	t4,21(sp)
+   10190:	00b66633          	or	a2,a2,a1
+   10194:	01614583          	lbu	a1,22(sp)
+   10198:	010f9f93          	slli	t6,t6,0x10
+   1019c:	016fffb3          	and	t6,t6,s6
+   101a0:	014e9e93          	slli	t4,t4,0x14
+   101a4:	01f66633          	or	a2,a2,t6
+   101a8:	015efeb3          	and	t4,t4,s5
+   101ac:	01859593          	slli	a1,a1,0x18
+   101b0:	01d66633          	or	a2,a2,t4
+   101b4:	0145f5b3          	and	a1,a1,s4
+   101b8:	00b66633          	or	a2,a2,a1
+   101bc:	00c52023          	sw	a2,0(a0)
+   101c0:	00450513          	addi	a0,a0,4
+   101c4:	ff888893          	addi	a7,a7,-8
+   101c8:	00880813          	addi	a6,a6,8
+   101cc:	008e0e13          	addi	t3,t3,8
+   101d0:	f4ab98e3          	bne	s7,a0,10120 <run_inference_single_sample+0xa0>
+   101d4:	000d0e93          	addi	t4,s10,0
+   101d8:	00068c13          	addi	s8,a3,0
+   101dc:	00e12223          	sw	a4,4(sp)
+   101e0:	00d12423          	sw	a3,8(sp)
+   101e4:	01e12623          	sw	t5,12(sp)
+   101e8:	00078393          	addi	t2,a5,0
+   101ec:	020e8f93          	addi	t6,t4,32
+   101f0:	040e8f13          	addi	t5,t4,64
+   101f4:	060e8e13          	addi	t3,t4,96
+   101f8:	00090893          	addi	a7,s2,0
+   101fc:	00000793          	addi	a5,zero,0
+   10200:	00000613          	addi	a2,zero,0
+   10204:	00000593          	addi	a1,zero,0
+   10208:	00000513          	addi	a0,zero,0
+   1020c:	00000813          	addi	a6,zero,0
+   10210:	01812023          	sw	s8,0(sp)
+   10214:	00fe8733          	add	a4,t4,a5
+   10218:	00072683          	lw	a3,0(a4)
+   1021c:	0008a703          	lw	a4,0(a7)
+   10220:	00d7168b          	.insn	4, 0x00d7168b
+   10224:	00ff8c33          	add	s8,t6,a5
+   10228:	00d80833          	add	a6,a6,a3
+   1022c:	000c2683          	lw	a3,0(s8)
+   10230:	00d7168b          	.insn	4, 0x00d7168b
+   10234:	00ff0c33          	add	s8,t5,a5
+   10238:	00d50533          	add	a0,a0,a3
+   1023c:	000c2683          	lw	a3,0(s8)
+   10240:	00d7168b          	.insn	4, 0x00d7168b
+   10244:	00fe0c33          	add	s8,t3,a5
+   10248:	00d585b3          	add	a1,a1,a3
+   1024c:	000c2683          	lw	a3,0(s8)
+   10250:	00d7170b          	.insn	4, 0x00d7170b
+   10254:	00478793          	addi	a5,a5,4
+   10258:	00e60633          	add	a2,a2,a4
+   1025c:	00488893          	addi	a7,a7,4
+   10260:	fa579ae3          	bne	a5,t0,10214 <run_inference_single_sample+0x194>
+   10264:	02980833          	mul	a6,a6,s1
+   10268:	00012c03          	lw	s8,0(sp)
+   1026c:	41085813          	srai	a6,a6,0x10
+   10270:	73045863          	bge	s0,a6,109a0 <run_inference_single_sample+0x920>
+   10274:	00700813          	addi	a6,zero,7
+   10278:	02950533          	mul	a0,a0,s1
+   1027c:	010c0023          	sb	a6,0(s8)
+   10280:	41055513          	srai	a0,a0,0x10
+   10284:	70a45663          	bge	s0,a0,10990 <run_inference_single_sample+0x910>
+   10288:	00700513          	addi	a0,zero,7
+   1028c:	029585b3          	mul	a1,a1,s1
+   10290:	08ac0023          	sb	a0,128(s8)
+   10294:	4105d593          	srai	a1,a1,0x10
+   10298:	6eb45463          	bge	s0,a1,10980 <run_inference_single_sample+0x900>
+   1029c:	00700593          	addi	a1,zero,7
+   102a0:	02960633          	mul	a2,a2,s1
+   102a4:	10bc0023          	sb	a1,256(s8)
+   102a8:	41065613          	srai	a2,a2,0x10
+   102ac:	6cc45263          	bge	s0,a2,10970 <run_inference_single_sample+0x8f0>
+   102b0:	00700613          	addi	a2,zero,7
+   102b4:	18cc0023          	sb	a2,384(s8)
+   102b8:	080e8e93          	addi	t4,t4,128
+   102bc:	200c0c13          	addi	s8,s8,512
+   102c0:	f3dc96e3          	bne	s9,t4,101ec <run_inference_single_sample+0x16c>
+   102c4:	00c12f03          	lw	t5,12(sp)
+   102c8:	00412703          	lw	a4,4(sp)
+   102cc:	00812683          	lw	a3,8(sp)
+   102d0:	001f0f13          	addi	t5,t5,1
+   102d4:	08000613          	addi	a2,zero,128
+   102d8:	00038793          	addi	a5,t2,0
+   102dc:	00168693          	addi	a3,a3,1
+   102e0:	00870713          	addi	a4,a4,8
+   102e4:	e2cf16e3          	bne	t5,a2,10110 <run_inference_single_sample+0x90>
+   102e8:	000019b7          	lui	s3,0x1
+   102ec:	00002737          	lui	a4,0x2
+   102f0:	000016b7          	lui	a3,0x1
+   102f4:	00098493          	addi	s1,s3,0 # 1000 <w_conv2+0x16c>
+   102f8:	000207b7          	lui	a5,0x20
+   102fc:	00100613          	addi	a2,zero,1
+   10300:	00002c37          	lui	s8,0x2
+   10304:	e9470593          	addi	a1,a4,-364 # 1e94 <buf_b>
+   10308:	e9468d13          	addi	s10,a3,-364 # e94 <w_conv2>
+   1030c:	f0c7a823          	sw	a2,-240(a5) # 1ff10 <test_inputs+0xf41c>
+   10310:	e94c0c13          	addi	s8,s8,-364 # 1e94 <buf_b>
+   10314:	f0098993          	addi	s3,s3,-256
+   10318:	df348493          	addi	s1,s1,-525
+   1031c:	ffa00693          	addi	a3,zero,-6
+   10320:	00000713          	addi	a4,zero,0
+   10324:	02010393          	addi	t2,sp,32
+   10328:	07f00293          	addi	t0,zero,127
+   1032c:	000f0bb7          	lui	s7,0xf0
+   10330:	00f00b37          	lui	s6,0xf00
+   10334:	0f000ab7          	lui	s5,0xf000
+   10338:	00700a13          	addi	s4,zero,7
+   1033c:	02000d93          	addi	s11,zero,32
+   10340:	000027b7          	lui	a5,0x2
+   10344:	39478893          	addi	a7,a5,916 # 2394 <buf_a>
+   10348:	00090313          	addi	t1,s2,0
+   1034c:	01010613          	addi	a2,sp,16
+   10350:	00068793          	addi	a5,a3,0
+   10354:	00f88833          	add	a6,a7,a5
+   10358:	00000513          	addi	a0,zero,0
+   1035c:	00f2e463          	bltu	t0,a5,10364 <run_inference_single_sample+0x2e4>
+   10360:	00080503          	lb	a0,0(a6)
+   10364:	00a60023          	sb	a0,0(a2)
+   10368:	00160613          	addi	a2,a2,1
+   1036c:	00178793          	addi	a5,a5,1
+   10370:	fec392e3          	bne	t2,a2,10354 <run_inference_single_sample+0x2d4>
+   10374:	01814e83          	lbu	t4,24(sp)
+   10378:	01f14503          	lbu	a0,31(sp)
+   1037c:	01014603          	lbu	a2,16(sp)
+   10380:	01714803          	lbu	a6,23(sp)
+   10384:	01114783          	lbu	a5,17(sp)
+   10388:	01c51513          	slli	a0,a0,0x1c
+   1038c:	00fefe93          	andi	t4,t4,15
+   10390:	00aeeeb3          	or	t4,t4,a0
+   10394:	01214503          	lbu	a0,18(sp)
+   10398:	01c81813          	slli	a6,a6,0x1c
+   1039c:	00f67613          	andi	a2,a2,15
+   103a0:	00479793          	slli	a5,a5,0x4
+   103a4:	01066633          	or	a2,a2,a6
+   103a8:	0ff7f793          	andi	a5,a5,255
+   103ac:	01914f03          	lbu	t5,25(sp)
+   103b0:	00f66633          	or	a2,a2,a5
+   103b4:	01314e03          	lbu	t3,19(sp)
+   103b8:	01a14783          	lbu	a5,26(sp)
+   103bc:	00851513          	slli	a0,a0,0x8
+   103c0:	01357533          	and	a0,a0,s3
+   103c4:	01b14803          	lbu	a6,27(sp)
+   103c8:	00a66633          	or	a2,a2,a0
+   103cc:	004f1f13          	slli	t5,t5,0x4
+   103d0:	01414503          	lbu	a0,20(sp)
+   103d4:	0fff7f13          	andi	t5,t5,255
+   103d8:	00ce1e13          	slli	t3,t3,0xc
+   103dc:	00879793          	slli	a5,a5,0x8
+   103e0:	01eeeeb3          	or	t4,t4,t5
+   103e4:	0137f7b3          	and	a5,a5,s3
+   103e8:	010e1e13          	slli	t3,t3,0x10
+   103ec:	00c81813          	slli	a6,a6,0xc
+   103f0:	010e5e13          	srli	t3,t3,0x10
+   103f4:	00feeeb3          	or	t4,t4,a5
+   103f8:	01081813          	slli	a6,a6,0x10
+   103fc:	01c14783          	lbu	a5,28(sp)
+   10400:	01051513          	slli	a0,a0,0x10
+   10404:	01085813          	srli	a6,a6,0x10
+   10408:	01c66633          	or	a2,a2,t3
+   1040c:	01757533          	and	a0,a0,s7
+   10410:	01514f03          	lbu	t5,21(sp)
+   10414:	01d14e03          	lbu	t3,29(sp)
+   10418:	010eeeb3          	or	t4,t4,a6
+   1041c:	00a66633          	or	a2,a2,a0
+   10420:	01614803          	lbu	a6,22(sp)
+   10424:	01e14503          	lbu	a0,30(sp)
+   10428:	01079793          	slli	a5,a5,0x10
+   1042c:	014f1f13          	slli	t5,t5,0x14
+   10430:	0177f7b3          	and	a5,a5,s7
+   10434:	014e1e13          	slli	t3,t3,0x14
+   10438:	016f7f33          	and	t5,t5,s6
+   1043c:	01881813          	slli	a6,a6,0x18
+   10440:	00fee7b3          	or	a5,t4,a5
+   10444:	016e7e33          	and	t3,t3,s6
+   10448:	01851513          	slli	a0,a0,0x18
+   1044c:	01e66633          	or	a2,a2,t5
+   10450:	01587833          	and	a6,a6,s5
+   10454:	01c7e7b3          	or	a5,a5,t3
+   10458:	01557533          	and	a0,a0,s5
+   1045c:	00a7e7b3          	or	a5,a5,a0
+   10460:	01066633          	or	a2,a2,a6
+   10464:	00f32223          	sw	a5,4(t1)
+   10468:	00c32023          	sw	a2,0(t1)
+   1046c:	0c010793          	addi	a5,sp,192
+   10470:	00830313          	addi	t1,t1,8
+   10474:	08088893          	addi	a7,a7,128
+   10478:	ec679ae3          	bne	a5,t1,1034c <run_inference_single_sample+0x2cc>
+   1047c:	000d0613          	addi	a2,s10,0
+   10480:	00e12223          	sw	a4,4(sp)
+   10484:	00d12423          	sw	a3,8(sp)
+   10488:	00b12623          	sw	a1,12(sp)
+   1048c:	08060313          	addi	t1,a2,128
+   10490:	10060893          	addi	a7,a2,256
+   10494:	18060813          	addi	a6,a2,384
+   10498:	00060513          	addi	a0,a2,0
+   1049c:	00090693          	addi	a3,s2,0
+   104a0:	00000e93          	addi	t4,zero,0
+   104a4:	00000f13          	addi	t5,zero,0
+   104a8:	00000f93          	addi	t6,zero,0
+   104ac:	00000413          	addi	s0,zero,0
+   104b0:	00c12023          	sw	a2,0(sp)
+   104b4:	0006a603          	lw	a2,0(a3)
+   104b8:	0046a783          	lw	a5,4(a3)
+   104bc:	00052e03          	lw	t3,0(a0)
+   104c0:	01c61e0b          	.insn	4, 0x01c61e0b
+   104c4:	00452703          	lw	a4,4(a0)
+   104c8:	00e7970b          	.insn	4, 0x00e7970b
+   104cc:	01c70733          	add	a4,a4,t3
+   104d0:	00e40433          	add	s0,s0,a4
+   104d4:	00032e03          	lw	t3,0(t1)
+   104d8:	01c61e0b          	.insn	4, 0x01c61e0b
+   104dc:	00432703          	lw	a4,4(t1)
+   104e0:	00e7970b          	.insn	4, 0x00e7970b
+   104e4:	01c70733          	add	a4,a4,t3
+   104e8:	00ef8fb3          	add	t6,t6,a4
+   104ec:	0008ae03          	lw	t3,0(a7)
+   104f0:	01c61e0b          	.insn	4, 0x01c61e0b
+   104f4:	0048a703          	lw	a4,4(a7)
+   104f8:	00e7970b          	.insn	4, 0x00e7970b
+   104fc:	01c70733          	add	a4,a4,t3
+   10500:	00ef0f33          	add	t5,t5,a4
+   10504:	00082703          	lw	a4,0(a6)
+   10508:	00e6170b          	.insn	4, 0x00e6170b
+   1050c:	00482603          	lw	a2,4(a6)
+   10510:	00c7978b          	.insn	4, 0x00c7978b
+   10514:	00e787b3          	add	a5,a5,a4
+   10518:	00fe8eb3          	add	t4,t4,a5
+   1051c:	00868693          	addi	a3,a3,8
+   10520:	0c010793          	addi	a5,sp,192
+   10524:	00850513          	addi	a0,a0,8
+   10528:	00830313          	addi	t1,t1,8
+   1052c:	00888893          	addi	a7,a7,8
+   10530:	00880813          	addi	a6,a6,8
+   10534:	f8d790e3          	bne	a5,a3,104b4 <run_inference_single_sample+0x434>
+   10538:	02940433          	mul	s0,s0,s1
+   1053c:	00012603          	lw	a2,0(sp)
+   10540:	41045413          	srai	s0,s0,0x10
+   10544:	4c8a5e63          	bge	s4,s0,10a20 <run_inference_single_sample+0x9a0>
+   10548:	00700413          	addi	s0,zero,7
+   1054c:	029f8fb3          	mul	t6,t6,s1
+   10550:	00858023          	sb	s0,0(a1)
+   10554:	410fdf93          	srai	t6,t6,0x10
+   10558:	4bfa5c63          	bge	s4,t6,10a10 <run_inference_single_sample+0x990>
+   1055c:	00700f93          	addi	t6,zero,7
+   10560:	029f0f33          	mul	t5,t5,s1
+   10564:	03f58023          	sb	t6,32(a1)
+   10568:	410f5f13          	srai	t5,t5,0x10
+   1056c:	49ea5a63          	bge	s4,t5,10a00 <run_inference_single_sample+0x980>
+   10570:	00700f13          	addi	t5,zero,7
+   10574:	029e8eb3          	mul	t4,t4,s1
+   10578:	05e58023          	sb	t5,64(a1)
+   1057c:	410ede93          	srai	t4,t4,0x10
+   10580:	47da5863          	bge	s4,t4,109f0 <run_inference_single_sample+0x970>
+   10584:	00700e93          	addi	t4,zero,7
+   10588:	07d58023          	sb	t4,96(a1)
+   1058c:	20060613          	addi	a2,a2,512
+   10590:	08058593          	addi	a1,a1,128
+   10594:	eecc1ce3          	bne	s8,a2,1048c <run_inference_single_sample+0x40c>
+   10598:	00412703          	lw	a4,4(sp)
+   1059c:	00812683          	lw	a3,8(sp)
+   105a0:	00c12583          	lw	a1,12(sp)
+   105a4:	00170713          	addi	a4,a4,1
+   105a8:	00468693          	addi	a3,a3,4
+   105ac:	00158593          	addi	a1,a1,1
+   105b0:	d9b718e3          	bne	a4,s11,10340 <run_inference_single_sample+0x2c0>
+   105b4:	000207b7          	lui	a5,0x20
+   105b8:	00000737          	lui	a4,0x0
+   105bc:	00100613          	addi	a2,zero,1
+   105c0:	00001ab7          	lui	s5,0x1
+   105c4:	f0c7aa23          	sw	a2,-236(a5) # 1ff14 <test_inputs+0xf420>
+   105c8:	29470793          	addi	a5,a4,660 # 294 <w_conv3>
+   105cc:	000026b7          	lui	a3,0x2
+   105d0:	000a8393          	addi	t2,s5,0 # 1000 <w_conv2+0x16c>
+   105d4:	00001a37          	lui	s4,0x1
+   105d8:	00f12223          	sw	a5,4(sp)
+   105dc:	000027b7          	lui	a5,0x2
+   105e0:	e9568d93          	addi	s11,a3,-363 # 1e95 <buf_b+0x1>
+   105e4:	e94a0a13          	addi	s4,s4,-364 # e94 <w_conv2>
+   105e8:	f00a8a93          	addi	s5,s5,-256
+   105ec:	2e938393          	addi	t2,t2,745
+   105f0:	39478793          	addi	a5,a5,916 # 2394 <buf_a>
+   105f4:	fff00693          	addi	a3,zero,-1
+   105f8:	00000713          	addi	a4,zero,0
+   105fc:	0a010493          	addi	s1,sp,160
+   10600:	01f00993          	addi	s3,zero,31
+   10604:	000f0c37          	lui	s8,0xf0
+   10608:	00f00bb7          	lui	s7,0xf00
+   1060c:	0f000b37          	lui	s6,0xf000
+   10610:	03000f93          	addi	t6,zero,48
+   10614:	00700413          	addi	s0,zero,7
+   10618:	00068e13          	addi	t3,a3,0
+   1061c:	00dd8533          	add	a0,s11,a3
+   10620:	00090593          	addi	a1,s2,0
+   10624:	00268693          	addi	a3,a3,2
+   10628:	00090613          	addi	a2,s2,0
+   1062c:	00000813          	addi	a6,zero,0
+   10630:	41c9f063          	bgeu	s3,t3,10a30 <run_inference_single_sample+0x9b0>
+   10634:	00050303          	lb	t1,0(a0)
+   10638:	00150883          	lb	a7,1(a0)
+   1063c:	01060023          	sb	a6,0(a2)
+   10640:	006600a3          	sb	t1,1(a2)
+   10644:	01160123          	sb	a7,2(a2)
+   10648:	00360613          	addi	a2,a2,3
+   1064c:	02050513          	addi	a0,a0,32
+   10650:	fcc49ee3          	bne	s1,a2,1062c <run_inference_single_sample+0x5ac>
+   10654:	01010513          	addi	a0,sp,16
+   10658:	0005c603          	lbu	a2,0(a1)
+   1065c:	0075ce03          	lbu	t3,7(a1)
+   10660:	0015c303          	lbu	t1,1(a1)
+   10664:	0035c803          	lbu	a6,3(a1)
+   10668:	0025c883          	lbu	a7,2(a1)
+   1066c:	00f67613          	andi	a2,a2,15
+   10670:	01ce1e13          	slli	t3,t3,0x1c
+   10674:	00431313          	slli	t1,t1,0x4
+   10678:	0ff37313          	andi	t1,t1,255
+   1067c:	00c81813          	slli	a6,a6,0xc
+   10680:	01c66633          	or	a2,a2,t3
+   10684:	00889893          	slli	a7,a7,0x8
+   10688:	00666633          	or	a2,a2,t1
+   1068c:	0158f8b3          	and	a7,a7,s5
+   10690:	0045c303          	lbu	t1,4(a1)
+   10694:	01081813          	slli	a6,a6,0x10
+   10698:	01085813          	srli	a6,a6,0x10
+   1069c:	01166633          	or	a2,a2,a7
+   106a0:	0055c883          	lbu	a7,5(a1)
+   106a4:	01066633          	or	a2,a2,a6
+   106a8:	0065c803          	lbu	a6,6(a1)
+   106ac:	01031313          	slli	t1,t1,0x10
+   106b0:	01837333          	and	t1,t1,s8
+   106b4:	01489893          	slli	a7,a7,0x14
+   106b8:	00666633          	or	a2,a2,t1
+   106bc:	0178f8b3          	and	a7,a7,s7
+   106c0:	01881813          	slli	a6,a6,0x18
+   106c4:	01166633          	or	a2,a2,a7
+   106c8:	01687833          	and	a6,a6,s6
+   106cc:	01066633          	or	a2,a2,a6
+   106d0:	00c52023          	sw	a2,0(a0)
+   106d4:	00858593          	addi	a1,a1,8
+   106d8:	00450513          	addi	a0,a0,4
+   106dc:	f6959ee3          	bne	a1,s1,10658 <run_inference_single_sample+0x5d8>
+   106e0:	00412303          	lw	t1,4(sp)
+   106e4:	00078293          	addi	t0,a5,0
+   106e8:	00e12423          	sw	a4,8(sp)
+   106ec:	00d12623          	sw	a3,12(sp)
+   106f0:	00078d13          	addi	s10,a5,0
+   106f4:	03030f13          	addi	t5,t1,48
+   106f8:	06030e93          	addi	t4,t1,96
+   106fc:	09030e13          	addi	t3,t1,144
+   10700:	01010613          	addi	a2,sp,16
+   10704:	00000793          	addi	a5,zero,0
+   10708:	00000593          	addi	a1,zero,0
+   1070c:	00000513          	addi	a0,zero,0
+   10710:	00000813          	addi	a6,zero,0
+   10714:	00000893          	addi	a7,zero,0
+   10718:	00512023          	sw	t0,0(sp)
+   1071c:	00f30733          	add	a4,t1,a5
+   10720:	00072683          	lw	a3,0(a4)
+   10724:	00062703          	lw	a4,0(a2)
+   10728:	00d7168b          	.insn	4, 0x00d7168b
+   1072c:	00ff02b3          	add	t0,t5,a5
+   10730:	00d888b3          	add	a7,a7,a3
+   10734:	0002a683          	lw	a3,0(t0)
+   10738:	00d7168b          	.insn	4, 0x00d7168b
+   1073c:	00fe82b3          	add	t0,t4,a5
+   10740:	00d80833          	add	a6,a6,a3
+   10744:	0002a683          	lw	a3,0(t0)
+   10748:	00d7168b          	.insn	4, 0x00d7168b
+   1074c:	00fe02b3          	add	t0,t3,a5
+   10750:	00d50533          	add	a0,a0,a3
+   10754:	0002a683          	lw	a3,0(t0)
+   10758:	00d7170b          	.insn	4, 0x00d7170b
+   1075c:	00478793          	addi	a5,a5,4
+   10760:	00e585b3          	add	a1,a1,a4
+   10764:	00460613          	addi	a2,a2,4
+   10768:	fbf79ae3          	bne	a5,t6,1071c <run_inference_single_sample+0x69c>
+   1076c:	027888b3          	mul	a7,a7,t2
+   10770:	00012283          	lw	t0,0(sp)
+   10774:	4108d893          	srai	a7,a7,0x10
+   10778:	27145463          	bge	s0,a7,109e0 <run_inference_single_sample+0x960>
+   1077c:	00700893          	addi	a7,zero,7
+   10780:	02780833          	mul	a6,a6,t2
+   10784:	01128023          	sb	a7,0(t0)
+   10788:	41085813          	srai	a6,a6,0x10
+   1078c:	25045263          	bge	s0,a6,109d0 <run_inference_single_sample+0x950>
+   10790:	00700813          	addi	a6,zero,7
+   10794:	02750533          	mul	a0,a0,t2
+   10798:	01028823          	sb	a6,16(t0)
+   1079c:	41055513          	srai	a0,a0,0x10
+   107a0:	22a45063          	bge	s0,a0,109c0 <run_inference_single_sample+0x940>
+   107a4:	00700513          	addi	a0,zero,7
+   107a8:	027585b3          	mul	a1,a1,t2
+   107ac:	02a28023          	sb	a0,32(t0)
+   107b0:	4105d593          	srai	a1,a1,0x10
+   107b4:	1eb45e63          	bge	s0,a1,109b0 <run_inference_single_sample+0x930>
+   107b8:	00700593          	addi	a1,zero,7
+   107bc:	02b28823          	sb	a1,48(t0)
+   107c0:	0c030313          	addi	t1,t1,192
+   107c4:	04028293          	addi	t0,t0,64
+   107c8:	f34316e3          	bne	t1,s4,106f4 <run_inference_single_sample+0x674>
+   107cc:	00812703          	lw	a4,8(sp)
+   107d0:	01000613          	addi	a2,zero,16
+   107d4:	00c12683          	lw	a3,12(sp)
+   107d8:	00170713          	addi	a4,a4,1
+   107dc:	001d0793          	addi	a5,s10,1
+   107e0:	e2c71ce3          	bne	a4,a2,10618 <run_inference_single_sample+0x598>
+   107e4:	000025b7          	lui	a1,0x2
+   107e8:	000207b7          	lui	a5,0x20
+   107ec:	e9458693          	addi	a3,a1,-364 # 1e94 <buf_b>
+   107f0:	00100713          	addi	a4,zero,1
+   107f4:	00002637          	lui	a2,0x2
+   107f8:	40068693          	addi	a3,a3,1024
+   107fc:	39460613          	addi	a2,a2,916 # 2394 <buf_a>
+   10800:	f0e7ac23          	sw	a4,-232(a5) # 1ff18 <test_inputs+0xf424>
+   10804:	e9458793          	addi	a5,a1,-364
+   10808:	01060613          	addi	a2,a2,16
+   1080c:	50078513          	addi	a0,a5,1280
+   10810:	00068593          	addi	a1,a3,0
+   10814:	ff060793          	addi	a5,a2,-16
+   10818:	00000713          	addi	a4,zero,0
+   1081c:	00078803          	lb	a6,0(a5)
+   10820:	00178793          	addi	a5,a5,1
+   10824:	01070733          	add	a4,a4,a6
+   10828:	fec79ae3          	bne	a5,a2,1081c <run_inference_single_sample+0x79c>
+   1082c:	40475713          	srai	a4,a4,0x4
+   10830:	00e5a023          	sw	a4,0(a1)
+   10834:	00458593          	addi	a1,a1,4
+   10838:	01078613          	addi	a2,a5,16
+   1083c:	fca59ce3          	bne	a1,a0,10814 <run_inference_single_sample+0x794>
+   10840:	000018b7          	lui	a7,0x1
+   10844:	f0088893          	addi	a7,a7,-256 # f00 <w_conv2+0x6c>
+   10848:	00090813          	addi	a6,s2,0
+   1084c:	000f0eb7          	lui	t4,0xf0
+   10850:	00f00e37          	lui	t3,0xf00
+   10854:	0f000337          	lui	t1,0xf000
+   10858:	0046a783          	lw	a5,4(a3)
+   1085c:	0006a603          	lw	a2,0(a3)
+   10860:	00c6af03          	lw	t5,12(a3)
+   10864:	01c6a703          	lw	a4,28(a3)
+   10868:	0086af83          	lw	t6,8(a3)
+   1086c:	00479793          	slli	a5,a5,0x4
+   10870:	0106a583          	lw	a1,16(a3)
+   10874:	00f67613          	andi	a2,a2,15
+   10878:	0ff7f793          	andi	a5,a5,255
+   1087c:	00c7e7b3          	or	a5,a5,a2
+   10880:	01c71713          	slli	a4,a4,0x1c
+   10884:	0146a603          	lw	a2,20(a3)
+   10888:	00cf1f13          	slli	t5,t5,0xc
+   1088c:	008f9f93          	slli	t6,t6,0x8
+   10890:	00e7e7b3          	or	a5,a5,a4
+   10894:	010f1f13          	slli	t5,t5,0x10
+   10898:	0186a703          	lw	a4,24(a3)
+   1089c:	011fffb3          	and	t6,t6,a7
+   108a0:	010f5f13          	srli	t5,t5,0x10
+   108a4:	01f7e7b3          	or	a5,a5,t6
+   108a8:	01059593          	slli	a1,a1,0x10
+   108ac:	01e7e7b3          	or	a5,a5,t5
+   108b0:	01d5f5b3          	and	a1,a1,t4
+   108b4:	01461613          	slli	a2,a2,0x14
+   108b8:	00b7e7b3          	or	a5,a5,a1
+   108bc:	01c67633          	and	a2,a2,t3
+   108c0:	01871713          	slli	a4,a4,0x18
+   108c4:	00c7e7b3          	or	a5,a5,a2
+   108c8:	00677733          	and	a4,a4,t1
+   108cc:	00e7e7b3          	or	a5,a5,a4
+   108d0:	00f82023          	sw	a5,0(a6)
+   108d4:	02068693          	addi	a3,a3,32
+   108d8:	00480813          	addi	a6,a6,4
+   108dc:	f6a69ee3          	bne	a3,a0,10858 <run_inference_single_sample+0x7d8>
+   108e0:	800008b7          	lui	a7,0x80000
+   108e4:	00188893          	addi	a7,a7,1 # 80000001 <test_inputs+0x7ffef50d>
+   108e8:	00000813          	addi	a6,zero,0
+   108ec:	00000513          	addi	a0,zero,0
+   108f0:	02090313          	addi	t1,s2,32
+   108f4:	00400e13          	addi	t3,zero,4
+   108f8:	000c8693          	addi	a3,s9,0
+   108fc:	00090793          	addi	a5,s2,0
+   10900:	00000613          	addi	a2,zero,0
+   10904:	0007a703          	lw	a4,0(a5)
+   10908:	0006a583          	lw	a1,0(a3)
+   1090c:	00b7170b          	.insn	4, 0x00b7170b
+   10910:	00478793          	addi	a5,a5,4
+   10914:	00e60633          	add	a2,a2,a4
+   10918:	00468693          	addi	a3,a3,4
+   1091c:	fef314e3          	bne	t1,a5,10904 <run_inference_single_sample+0x884>
+   10920:	00c8d663          	bge	a7,a2,1092c <run_inference_single_sample+0x8ac>
+   10924:	00060893          	addi	a7,a2,0
+   10928:	00080513          	addi	a0,a6,0
+   1092c:	00180813          	addi	a6,a6,1
+   10930:	020c8c93          	addi	s9,s9,32
+   10934:	fdc812e3          	bne	a6,t3,108f8 <run_inference_single_sample+0x878>
+   10938:	0ec12403          	lw	s0,236(sp)
+   1093c:	0e812483          	lw	s1,232(sp)
+   10940:	0e412903          	lw	s2,228(sp)
+   10944:	0e012983          	lw	s3,224(sp)
+   10948:	0dc12a03          	lw	s4,220(sp)
+   1094c:	0d812a83          	lw	s5,216(sp)
+   10950:	0d412b03          	lw	s6,212(sp)
+   10954:	0d012b83          	lw	s7,208(sp)
+   10958:	0cc12c03          	lw	s8,204(sp)
+   1095c:	0c812c83          	lw	s9,200(sp)
+   10960:	0c412d03          	lw	s10,196(sp)
+   10964:	0c012d83          	lw	s11,192(sp)
+   10968:	0f010113          	addi	sp,sp,240
+   1096c:	00008067          	jalr	zero,0(ra)
+   10970:	fff64793          	xori	a5,a2,-1
+   10974:	41f7d793          	srai	a5,a5,0x1f
+   10978:	00f67633          	and	a2,a2,a5
+   1097c:	939ff06f          	jal	zero,102b4 <run_inference_single_sample+0x234>
+   10980:	fff5c793          	xori	a5,a1,-1
+   10984:	41f7d793          	srai	a5,a5,0x1f
+   10988:	00f5f5b3          	and	a1,a1,a5
+   1098c:	915ff06f          	jal	zero,102a0 <run_inference_single_sample+0x220>
+   10990:	fff54793          	xori	a5,a0,-1
+   10994:	41f7d793          	srai	a5,a5,0x1f
+   10998:	00f57533          	and	a0,a0,a5
+   1099c:	8f1ff06f          	jal	zero,1028c <run_inference_single_sample+0x20c>
+   109a0:	fff84793          	xori	a5,a6,-1
+   109a4:	41f7d793          	srai	a5,a5,0x1f
+   109a8:	00f87833          	and	a6,a6,a5
+   109ac:	8cdff06f          	jal	zero,10278 <run_inference_single_sample+0x1f8>
+   109b0:	fff5c793          	xori	a5,a1,-1
+   109b4:	41f7d793          	srai	a5,a5,0x1f
+   109b8:	00f5f5b3          	and	a1,a1,a5
+   109bc:	e01ff06f          	jal	zero,107bc <run_inference_single_sample+0x73c>
+   109c0:	fff54793          	xori	a5,a0,-1
+   109c4:	41f7d793          	srai	a5,a5,0x1f
+   109c8:	00f57533          	and	a0,a0,a5
+   109cc:	dddff06f          	jal	zero,107a8 <run_inference_single_sample+0x728>
+   109d0:	fff84793          	xori	a5,a6,-1
+   109d4:	41f7d793          	srai	a5,a5,0x1f
+   109d8:	00f87833          	and	a6,a6,a5
+   109dc:	db9ff06f          	jal	zero,10794 <run_inference_single_sample+0x714>
+   109e0:	fff8c793          	xori	a5,a7,-1
+   109e4:	41f7d793          	srai	a5,a5,0x1f
+   109e8:	00f8f8b3          	and	a7,a7,a5
+   109ec:	d95ff06f          	jal	zero,10780 <run_inference_single_sample+0x700>
+   109f0:	fffec793          	xori	a5,t4,-1
+   109f4:	41f7d793          	srai	a5,a5,0x1f
+   109f8:	00fefeb3          	and	t4,t4,a5
+   109fc:	b8dff06f          	jal	zero,10588 <run_inference_single_sample+0x508>
+   10a00:	ffff4793          	xori	a5,t5,-1
+   10a04:	41f7d793          	srai	a5,a5,0x1f
+   10a08:	00ff7f33          	and	t5,t5,a5
+   10a0c:	b69ff06f          	jal	zero,10574 <run_inference_single_sample+0x4f4>
+   10a10:	ffffc793          	xori	a5,t6,-1
+   10a14:	41f7d793          	srai	a5,a5,0x1f
+   10a18:	00ffffb3          	and	t6,t6,a5
+   10a1c:	b45ff06f          	jal	zero,10560 <run_inference_single_sample+0x4e0>
+   10a20:	fff44793          	xori	a5,s0,-1
+   10a24:	41f7d793          	srai	a5,a5,0x1f
+   10a28:	00f47433          	and	s0,s0,a5
+   10a2c:	b21ff06f          	jal	zero,1054c <run_inference_single_sample+0x4cc>
+   10a30:	fff50803          	lb	a6,-1(a0)
+   10a34:	c01ff06f          	jal	zero,10634 <run_inference_single_sample+0x5b4>
+
+00010a38 <main>:
+   10a38:	ff010113          	addi	sp,sp,-16
+   10a3c:	000207b7          	lui	a5,0x20
+   10a40:	00112623          	sw	ra,12(sp)
+   10a44:	00011537          	lui	a0,0x11
+   10a48:	f007a423          	sw	zero,-248(a5) # 1ff08 <test_inputs+0xf414>
+   10a4c:	af450513          	addi	a0,a0,-1292 # 10af4 <test_inputs>
+   10a50:	fffff097          	auipc	ra,0xfffff
+   10a54:	630080e7          	jalr	ra,1584(ra) # 10080 <run_inference_single_sample>
+   10a58:	000046b7          	lui	a3,0x4
+   10a5c:	00020737          	lui	a4,0x20
+   10a60:	a006a583          	lw	a1,-1536(a3) # 3a00 <__bss_end+0xe6c>
+   10a64:	00070793          	addi	a5,a4,0 # 20000 <test_inputs+0xf50c>
+   10a68:	f0072623          	sw	zero,-244(a4)
+   10a6c:	cafec737          	lui	a4,0xcafec
+   10a70:	f0a7ae23          	sw	a0,-228(a5)
+   10a74:	abe70713          	addi	a4,a4,-1346 # cafebabe <test_inputs+0xcafdafca>
+   10a78:	04e59e63          	bne	a1,a4,10ad4 <main+0x9c>
+   10a7c:	000047b7          	lui	a5,0x4
+   10a80:	00078613          	addi	a2,a5,0 # 4000 <__bss_end+0x146c>
+   10a84:	a5a5a6b7          	lui	a3,0xa5a5a
+   10a88:	a0478793          	addi	a5,a5,-1532
+   10a8c:	5a568693          	addi	a3,a3,1445 # a5a5a5a5 <test_inputs+0xa5a49ab1>
+   10a90:	ff860613          	addi	a2,a2,-8
+   10a94:	00c0006f          	jal	zero,10aa0 <main+0x68>
+   10a98:	00478793          	addi	a5,a5,4
+   10a9c:	04c78863          	beq	a5,a2,10aec <main+0xb4>
+   10aa0:	0007a703          	lw	a4,0(a5)
+   10aa4:	fed70ae3          	beq	a4,a3,10a98 <main+0x60>
+   10aa8:	00004637          	lui	a2,0x4
+   10aac:	40f60633          	sub	a2,a2,a5
+   10ab0:	00c12083          	lw	ra,12(sp)
+   10ab4:	000206b7          	lui	a3,0x20
+   10ab8:	c0dec737          	lui	a4,0xc0dec
+   10abc:	f2c6a023          	sw	a2,-224(a3) # 1ff20 <test_inputs+0xf42c>
+   10ac0:	0de70713          	addi	a4,a4,222 # c0dec0de <test_inputs+0xc0ddb5ea>
+   10ac4:	f2e6a423          	sw	a4,-216(a3)
+   10ac8:	00000513          	addi	a0,zero,0
+   10acc:	01010113          	addi	sp,sp,16
+   10ad0:	00008067          	jalr	zero,0(ra)
+   10ad4:	deadc737          	lui	a4,0xdeadc
+   10ad8:	000207b7          	lui	a5,0x20
+   10adc:	eef70713          	addi	a4,a4,-273 # deadbeef <test_inputs+0xdeacb3fb>
+   10ae0:	f2e7a223          	sw	a4,-220(a5) # 1ff24 <test_inputs+0xf430>
+   10ae4:	fff00613          	addi	a2,zero,-1
+   10ae8:	fc9ff06f          	jal	zero,10ab0 <main+0x78>
+   10aec:	04000613          	addi	a2,zero,64
+   10af0:	fc1ff06f          	jal	zero,10ab0 <main+0x78>

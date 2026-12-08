@@ -1,0 +1,9 @@
+tag,shape,k_length,output_steps,precision,reuse_level,pressure,packing_invocations,roi_cycles,total_cycles,roi_mem_tx,roi_insn_fetches,roi_dmem_reads,roi_dmem_writes,roi_custom_dots,checksum,oracle_status_code,oracle_pass
+shape2_int8_r4_full,shape2,32,8,INT8,4,FULL,32,38281,488905,13730,11042,2304,384,1024,364,0xc0dec0de,True
+shape2_int8_r8_full,shape2,32,8,INT8,8,FULL,16,35238,485868,12593,10161,2176,256,1024,364,0xc0dec0de,True
+shape2_int4_r4_full,shape2,32,8,INT4,4,FULL,32,51756,494825,16803,14499,2048,256,512,80,0xc0dec0de,True
+shape2_int4_r8_full,shape2,32,8,INT4,8,FULL,16,34822,477891,11569,9841,1536,192,512,80,0xc0dec0de,True
+shape3_int8_r4_full,shape3,128,2,INT8,4,FULL,8,35104,684425,12647,10055,2304,288,1024,76,0xc0dec0de,True
+shape3_int8_r8_full,shape3,128,2,INT8,8,FULL,4,32334,681664,11597,9261,2176,160,1024,76,0xc0dec0de,True
+shape3_int4_r4_full,shape3,128,2,INT4,4,FULL,8,48616,695735,15739,13531,2048,160,512,-29,0xc0dec0de,True
+shape3_int4_r8_full,shape3,128,2,INT4,8,FULL,4,31927,679046,10584,8952,1536,96,512,-29,0xc0dec0de,True
